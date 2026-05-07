@@ -1,7 +1,8 @@
 import TelaLogin from "./TelaLogin";
+import TelaInicial from "./components/TelaInicial"
 
 function App() {
-  return <TelaLogin />;
+  return <TelaInicial/>;
 }
 
 export default App;
