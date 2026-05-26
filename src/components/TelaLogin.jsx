@@ -15,7 +15,7 @@ export default function TelaLogin({ setTela }) {
       <View style={styles.card}>
 
         <Image
-          source={require("../assets/sipduslogo.jpg")}
+          source={require("../assets/sipdus_logo.png")}
           style={styles.logo}
           resizeMode="contain"
         />
@@ -54,16 +54,14 @@ export default function TelaLogin({ setTela }) {
           style={styles.input}
         />
 
-        <TouchableOpacity style={styles.botao}>
+        <TouchableOpacity style={styles.botao} onPress={() => setTela("dashboard")}>
           <Text style={styles.textoBotao}>
             Entrar
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity>
-          <Text style={styles.esqueceu}>
-            Esqueceu sua senha?
-          </Text>
+        <TouchableOpacity onPress={() => setTela("esqueceu")}>
+          <Text style={styles.esqueceu}>Esqueceu sua senha?</Text>
         </TouchableOpacity>
 
       </View>
