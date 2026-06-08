@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef } from "react";
 import {
   View,
   Text,
@@ -9,18 +9,20 @@ import {
 } from "react-native";
 
 export default function Home({ setTela }) {
-  const [expandido, setExpandido] = useState(null);
+  const scrollRef = useRef(null);
+  const sobreY = useRef(0);
+  const integrantesY = useRef(0);
 
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView ref={scrollRef} style={styles.container}>
 
       {/* HEADER */}
       <View style={styles.header}>
         <View style={styles.menuDireita}>
-          <TouchableOpacity>
+          <TouchableOpacity onPress={() => scrollRef.current.scrollTo({ y: integrantesY.current, animated: true })}>
             <Text style={styles.menuItem}>Integrantes</Text>
           </TouchableOpacity>
-          <TouchableOpacity>
+          <TouchableOpacity onPress={() => scrollRef.current.scrollTo({ y: sobreY.current, animated: true })}>
             <Text style={styles.menuItem}>Sobre</Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -41,8 +43,13 @@ export default function Home({ setTela }) {
         />
       </View>
 
+      <View style={styles.divisor} />
+
       {/* SOBRE */}
-      <View style={styles.secao}>
+      <View
+        style={styles.secao}
+        onLayout={(e) => sobreY.current = e.nativeEvent.layout.y}
+      >
         <View style={styles.secaoHeader}>
           <Text style={styles.secaoTitulo}>Sobre o Projeto</Text>
           <View style={styles.linha} />
@@ -92,8 +99,7 @@ export default function Home({ setTela }) {
           { nome: "Sensor óptico MAX30102", desc: "Componente central do Sipdus, responsável por captar sinais PPG e estimar os níveis de glicose no sangue." },
           { nome: "Placa ESP32 com display touchscreen", desc: "Unidade central do sistema, responsável pela aquisição de dados, processamento local e exibição dos resultados." },
           { nome: "Bateria Li-Po 3.7V 1000mAh", desc: "Fonte de alimentação recarregável, garantindo portabilidade e autonomia." },
-          { nome: "Jumpers e conectores (Dupont)", desc: "Para conexão segura entre sensor e placa." },
-          { nome: "Estrutura impressa em 3D (PLA)", desc: "Case protetivo projetado para acomodar todos os componentes, garantindo ergonomia e durabilidade." },
+          { nome: "Estrutura impressa em 3D (PLA)", desc: "Case projetado para acomodar todos os componentes, garantindo ergonomia e durabilidade." },
         ].map((item, i) => (
           <View key={i} style={styles.techItem}>
             <View style={styles.techBullet} />
@@ -108,75 +114,68 @@ export default function Home({ setTela }) {
       <View style={styles.divisor} />
 
       {/* INTEGRANTES */}
-      <View style={styles.secao}>
+      <View
+        style={styles.secao}
+        onLayout={(e) => integrantesY.current = e.nativeEvent.layout.y}
+      >
         <View style={styles.secaoHeader}>
           <Text style={styles.secaoTitulo}>Integrantes</Text>
           <View style={styles.linha} />
         </View>
 
-        {[
-          {
-            nome: "Giovana Gomes de Souza",
-            foto: require("../assets/giov.jpg"),
-            resumo: "Nasceu em Campinas em 27 de maio de 2009. Estuda na ETEC Bento Quirino no Técnico em Desenvolvimento de Sistemas.",
-            completo: "Sempre demonstrou grande interesse pela área de tecnologia, com planos de ingressar no curso de Cibersegurança. Tem afinidade com design e participou de olimpíadas como OBMEP, OBS e Canguru de Matemática.",
-          },
-          {
-            nome: "Julia da Silva Rodrigues Ferreira",
-            foto: require("../assets/juliabeck.jpg"),
-            resumo: "Nascida em Campinas em 11 de março de 2009. Cursa Técnico em Desenvolvimento de Sistemas na ETEC Bento Quirino.",
-            completo: "Tem grande interesse por engenharia de software e eletrônica. Seu objetivo é cursar Engenharia de Software na FATEC. Participou da OBMEP e Canguru de Matemática.",
-          },
-          {
-            nome: "Júlia Vieira Locatelli de Sousa",
-            foto: require("../assets/julialoca.jpg"),
-            resumo: "Nasceu em 18 de setembro de 2008. Cursa Técnico em Desenvolvimento de Sistemas na ETEC Bento Quirino.",
-            completo: "Tem como meta ingressar em ADS na FATEC. Participou da Canguru de Matemática, OBMEP, OBS, OBAFOG, Hackathon de Robocode e Hackteen da Venturus.",
-          },
-        ].map((integrante, i) => {
-          const fotoEsquerda = i % 2 === 0;
-          return (
-            <View key={i} style={[styles.membroCard, i < 2 && styles.membroDivisor]}>
+        {/* Giovana — foto esquerda */}
+        <View style={[styles.membroCard, styles.membroDivisor]}>
+          <Image
+            source={require("../assets/giov.jpg")}
+            style={styles.membroFoto}
+            resizeMode="cover"
+          />
+          <View style={styles.membroTextoWrap}>
+            <Text style={styles.membroNome}>Giovana Gomes de Souza</Text>
+            <Text style={styles.membroTexto}>
+              Nasceu em Campinas em 27 de maio de 2009. Estuda na ETEC Bento Quirino no Técnico em Desenvolvimento de Sistemas. Tem planos de ingressar em Cibersegurança e participou de olimpíadas como OBMEP, OBS e Canguru de Matemática.
+            </Text>
+          </View>
+        </View>
 
-              {fotoEsquerda && (
-                <Image
-                  source={integrante.foto}
-                  style={styles.membroFoto}
-                  resizeMode="cover"
-                />
-              )}
+        {/* Julia Beck — foto direita */}
+        <View style={[styles.membroCard, styles.membroDivisor]}>
+          <View style={styles.membroTextoWrap}>
+            <Text style={styles.membroNome}>Julia da Silva Rodrigues Ferreira</Text>
+            <Text style={styles.membroTexto}>
+              Nascida em Campinas em 11 de março de 2009. Cursa Técnico em Desenvolvimento de Sistemas na ETEC Bento Quirino. Tem interesse por engenharia de software e eletrônica, e quer cursar Engenharia de Software na FATEC.
+            </Text>
+          </View>
+          <Image
+            source={require("../assets/juliabeck.jpg")}
+            style={styles.membroFoto}
+            resizeMode="cover"
+          />
+        </View>
 
-              <View style={styles.membroTextoWrap}>
-                <Text style={styles.membroNome}>{integrante.nome}</Text>
-                <Text style={styles.membroTexto}>{integrante.resumo}</Text>
-                {expandido === i && (
-                  <Text style={styles.membroTexto}>{integrante.completo}</Text>
-                )}
-                <TouchableOpacity onPress={() => setExpandido(expandido === i ? null : i)}>
-                  <Text style={styles.verMais}>
-                    {expandido === i ? "Ver menos ▲" : "Ver mais ▼"}
-                  </Text>
-                </TouchableOpacity>
-              </View>
+        {/* Julia Loca — foto esquerda */}
+        <View style={styles.membroCard}>
+          <Image
+            source={require("../assets/julialoca.jpg")}
+            style={styles.membroFoto}
+            resizeMode="cover"
+          />
+          <View style={styles.membroTextoWrap}>
+            <Text style={styles.membroNome}>Júlia Vieira Locatelli de Sousa</Text>
+            <Text style={styles.membroTexto}>
+              Nasceu em 18 de setembro de 2008. Cursa Técnico em Desenvolvimento de Sistemas na ETEC Bento Quirino. Tem como meta ingressar em ADS na FATEC. Participou da OBMEP, OBS, OBAFOG, Hackathon de Robocode e Hackteen da Venturus.
+            </Text>
+          </View>
+        </View>
 
-              {!fotoEsquerda && (
-                <Image
-                  source={integrante.foto}
-                  style={styles.membroFoto}
-                  resizeMode="cover"
-                />
-              )}
-
-            </View>
-          );
-        })}
       </View>
 
-      {/* FOOTER */}
       <View style={styles.divisor} />
+
+      {/* FOOTER */}
       <View style={styles.footer}>
         <Text style={styles.footerTxt}>@sipdus</Text>
-        <Text style={styles.footerTxt}>contato@sipdus.com</Text>
+        <Text style={styles.footerTxt}>projetosipdus@gmail.com</Text>
         <Text style={styles.footerTxt}>2026 • SIPDUS</Text>
       </View>
 
@@ -189,71 +188,60 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#fff",
   },
-
-  // HEADER
   header: {
     flexDirection: "row",
     alignItems: "center",
-    paddingTop: 12,
-    paddingBottom: 10,
-    paddingHorizontal: 20,
+    paddingTop: 48,
+    paddingBottom: 14,
+    paddingHorizontal: 24,
     backgroundColor: "#fff",
     borderBottomWidth: 1,
     borderBottomColor: "#eee",
-  },
-  headerLogo: {
-    width: 140,
-    height: 50,
   },
   menuDireita: {
     flex: 1,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "flex-end",
-    gap: 14,
+    gap: 20,
   },
   menuItem: {
     color: "#111",
     fontWeight: "700",
-    fontSize: 13,
+    fontSize: 14,
   },
   botaoHeader: {
     backgroundColor: "#DC1429",
-    paddingHorizontal: 14,
-    paddingVertical: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 9,
     borderRadius: 8,
   },
   botaoHeaderTxt: {
     color: "#fff",
     fontWeight: "800",
-    fontSize: 13,
+    fontSize: 14,
   },
-
-  // HERO
   hero: {
     backgroundColor: "#fff",
     alignItems: "center",
-    paddingVertical: 32,
+    paddingVertical: 40,
   },
   heroLogo: {
-    width: 220,
-    height: 160,
+    width: 280,
+    height: 200,
   },
-
-  // SEÇÕES
   secao: {
     paddingHorizontal: 24,
-    paddingVertical: 28,
-    backgroundColor: "#fff",
+    paddingVertical: 32,
   },
   secaoHeader: {
-    marginBottom: 18,
+    marginBottom: 20,
   },
   secaoTitulo: {
-    fontSize: 26,
+    fontSize: 28,
     fontWeight: "900",
     color: "#111",
-    marginBottom: 8,
+    marginBottom: 10,
   },
   linha: {
     height: 3,
@@ -262,66 +250,62 @@ const styles = StyleSheet.create({
     borderRadius: 2,
   },
   secaoTexto: {
-    color: "#444",
-    lineHeight: 24,
-    fontSize: 14,
-    marginBottom: 12,
+    color: "#111",
+    lineHeight: 26,
+    fontSize: 15,
+    marginBottom: 14,
   },
   divisor: {
     height: 1,
     backgroundColor: "#eee",
     marginHorizontal: 24,
   },
-
-  // TECNOLOGIAS
   subTitulo: {
     fontSize: 15,
     fontWeight: "800",
     color: "#111",
     marginTop: 8,
-    marginBottom: 12,
+    marginBottom: 14,
   },
   techItem: {
     flexDirection: "row",
     alignItems: "flex-start",
-    gap: 10,
-    marginBottom: 14,
+    gap: 12,
+    marginBottom: 16,
   },
   techBullet: {
     width: 8,
     height: 8,
     borderRadius: 4,
     backgroundColor: "#DC1429",
-    marginTop: 6,
+    marginTop: 7,
     flexShrink: 0,
   },
   techNome: {
     fontSize: 14,
     fontWeight: "800",
     color: "#111",
-    marginBottom: 2,
+    marginBottom: 3,
   },
   techDesc: {
     fontSize: 13,
-    color: "#444",
-    lineHeight: 20,
+    color: "#111",
+    lineHeight: 21,
   },
-
-  // INTEGRANTES
   membroCard: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 16,
-    paddingVertical: 20,
+    gap: 18,
+    paddingVertical: 24,
   },
   membroDivisor: {
     borderBottomWidth: 1,
     borderBottomColor: "#eee",
   },
   membroFoto: {
-    width: 100,
-    height: 100,
-    borderRadius: 16,
+    width: 90,
+    height: 90,
+    borderRadius: 45,
     backgroundColor: "#f0f0f0",
     flexShrink: 0,
   },
@@ -329,32 +313,24 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   membroNome: {
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: "800",
     color: "#111",
     marginBottom: 6,
   },
   membroTexto: {
     fontSize: 13,
-    color: "#444",
-    lineHeight: 20,
-    marginBottom: 6,
+    color: "#111",
+    lineHeight: 21,
   },
-  verMais: {
-    fontSize: 12,
-    color: "#DC1429",
-    fontWeight: "700",
-  },
-
-  // FOOTER
   footer: {
     alignItems: "center",
-    paddingVertical: 28,
+    paddingVertical: 32,
+    gap: 4,
   },
   footerTxt: {
-    color: "#9aaab5",
+    color: "#111",
     fontWeight: "700",
     fontSize: 13,
-    marginBottom: 4,
   },
 });
