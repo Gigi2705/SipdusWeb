@@ -1,336 +1,593 @@
 import React, { useRef } from "react";
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
-  ScrollView,
-  Image,
-} from "react-native";
+import logoSipdus from "../assets/sipdus_logo.png";
+import fotoGiov from "../assets/giov.jpg";
+import fotoJuliaBeck from "../assets/juliabeck.jpg";
+import fotoJuliaLoca from "../assets/julialoca.jpg";
+import videoTestes from "../assets/testes_sipdus.mp4";
 
-export default function Home({ setTela }) {
-  const scrollRef = useRef(null);
-  const sobreY = useRef(0);
-  const integrantesY = useRef(0);
-
+function IconInstagram({ size = 22 }) {
   return (
-    <ScrollView ref={scrollRef} style={styles.container}>
-
-      {/* HEADER */}
-      <View style={styles.header}>
-        <View style={styles.menuDireita}>
-          <TouchableOpacity onPress={() => scrollRef.current.scrollTo({ y: integrantesY.current, animated: true })}>
-            <Text style={styles.menuItem}>Integrantes</Text>
-          </TouchableOpacity>
-          <TouchableOpacity onPress={() => scrollRef.current.scrollTo({ y: sobreY.current, animated: true })}>
-            <Text style={styles.menuItem}>Sobre</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.botaoHeader}
-            onPress={() => setTela("login")}
-          >
-            <Text style={styles.botaoHeaderTxt}>Medições</Text>
-          </TouchableOpacity>
-        </View>
-      </View>
-
-      {/* HERO */}
-      <View style={styles.hero}>
-        <Image
-          source={require("../assets/sipdus_logo.png")}
-          style={styles.heroLogo}
-          resizeMode="contain"
-        />
-      </View>
-
-      <View style={styles.divisor} />
-
-      {/* SOBRE */}
-      <View
-        style={styles.secao}
-        onLayout={(e) => sobreY.current = e.nativeEvent.layout.y}
-      >
-        <View style={styles.secaoHeader}>
-          <Text style={styles.secaoTitulo}>Sobre o Projeto</Text>
-          <View style={styles.linha} />
-        </View>
-        <Text style={styles.secaoTexto}>
-          O Sipdus é um estudo sobre métodos alternativos e de complemento para a medição da glicemia em pessoas diagnosticadas com diabetes. Este trabalho descreve, em fase experimental, o desenvolvimento de um dispositivo portátil, não invasivo e indolor, destinado ao controle diário da glicemia, reduzindo as perfurações constantes.
-        </Text>
-        <Text style={styles.secaoTexto}>
-          O protótipo é equipado com sensor óptico MAX30102, originalmente projetado para medir oximetria e frequência cardíaca, e utiliza técnicas de fotopletismografia (PPG) para detectar variações no volume sanguíneo por meio da emissão e recepção de luz. A eficiência do sensor será realizada por meio de Machine Learning, correlacionando sinais PPG com níveis glicêmicos.
-        </Text>
-        <Text style={styles.secaoTexto}>
-          Observa-se ainda a carência de aplicativos eficazes que auxiliem no acompanhamento das medições diárias de glicose. Em grande parte dos casos, o paciente depende exclusivamente da própria memória para registrar os valores, o que pode comprometer o controle adequado da doença. Essa limitação reforça a necessidade de soluções integradas que unam hardware e software em um mesmo ecossistema.
-        </Text>
-      </View>
-
-      <View style={styles.divisor} />
-
-      {/* OBJETIVO */}
-      <View style={styles.secao}>
-        <View style={styles.secaoHeader}>
-          <Text style={styles.secaoTitulo}>Objetivo</Text>
-          <View style={styles.linha} />
-        </View>
-        <Text style={styles.secaoTexto}>
-          O Projeto Sipdus propõe o desenvolvimento de um dispositivo indolor, portátil e de baixo custo para o monitoramento contínuo da glicemia em tempo real, com ênfase em acessibilidade, confiabilidade e usabilidade. O sistema também considera sintomas associados a variações glicêmicas, como cefaléia, visão turva e fadiga em quadros de hiperglicemia, além de tremores, sudorese e fraqueza em episódios de hipoglicemia.
-        </Text>
-        <Text style={styles.secaoTexto}>
-          O objetivo não é substituir as tecnologias existentes, mas oferecer uma ferramenta complementar, capaz de ampliar o acesso ao monitoramento glicêmico, reduzir a necessidade de punções frequentes e fortalecer uma abordagem mais humanizada, inclusiva e sustentável no cuidado com a diabetes.
-        </Text>
-      </View>
-
-      <View style={styles.divisor} />
-
-      {/* TECNOLOGIAS */}
-      <View style={styles.secao}>
-        <View style={styles.secaoHeader}>
-          <Text style={styles.secaoTitulo}>Tecnologias</Text>
-          <View style={styles.linha} />
-        </View>
-        <Text style={styles.secaoTexto}>
-          O protótipo utiliza um sensor óptico MAX30102, adaptado e calibrado com algoritmos de aprendizado de máquina (árvores de decisão), permitindo a estimativa dos níveis glicêmicos. O processamento é realizado por uma placa ESP32 com display touchscreen, ideal para IoT. A conexão com o aplicativo ocorre via Bluetooth, possibilitando monitoramento em tempo real.
-        </Text>
-
-        <Text style={styles.subTitulo}>Materiais principais:</Text>
-
-        {[
-          { nome: "Sensor óptico MAX30102", desc: "Componente central do Sipdus, responsável por captar sinais PPG e estimar os níveis de glicose no sangue." },
-          { nome: "Placa ESP32 com display touchscreen", desc: "Unidade central do sistema, responsável pela aquisição de dados, processamento local e exibição dos resultados." },
-          { nome: "Bateria Li-Po 3.7V 1000mAh", desc: "Fonte de alimentação recarregável, garantindo portabilidade e autonomia." },
-          { nome: "Estrutura impressa em 3D (PLA)", desc: "Case projetado para acomodar todos os componentes, garantindo ergonomia e durabilidade." },
-        ].map((item, i) => (
-          <View key={i} style={styles.techItem}>
-            <View style={styles.techBullet} />
-            <View style={{ flex: 1 }}>
-              <Text style={styles.techNome}>{item.nome}</Text>
-              <Text style={styles.techDesc}>{item.desc}</Text>
-            </View>
-          </View>
-        ))}
-      </View>
-
-      <View style={styles.divisor} />
-
-      {/* INTEGRANTES */}
-      <View
-        style={styles.secao}
-        onLayout={(e) => integrantesY.current = e.nativeEvent.layout.y}
-      >
-        <View style={styles.secaoHeader}>
-          <Text style={styles.secaoTitulo}>Integrantes</Text>
-          <View style={styles.linha} />
-        </View>
-
-        {/* Giovana — foto esquerda */}
-        <View style={[styles.membroCard, styles.membroDivisor]}>
-          <Image
-            source={require("../assets/giov.jpg")}
-            style={styles.membroFoto}
-            resizeMode="cover"
-          />
-          <View style={styles.membroTextoWrap}>
-            <Text style={styles.membroNome}>Giovana Gomes de Souza</Text>
-            <Text style={styles.membroTexto}>
-              Nasceu em Campinas em 27 de maio de 2009. Estuda na ETEC Bento Quirino no Técnico em Desenvolvimento de Sistemas. Tem planos de ingressar em Cibersegurança e participou de olimpíadas como OBMEP, OBS e Canguru de Matemática.
-            </Text>
-          </View>
-        </View>
-
-        {/* Julia Beck — foto direita */}
-        <View style={[styles.membroCard, styles.membroDivisor]}>
-          <View style={styles.membroTextoWrap}>
-            <Text style={styles.membroNome}>Julia da Silva Rodrigues Ferreira</Text>
-            <Text style={styles.membroTexto}>
-              Nascida em Campinas em 11 de março de 2009. Cursa Técnico em Desenvolvimento de Sistemas na ETEC Bento Quirino. Tem interesse por engenharia de software e eletrônica, e quer cursar Engenharia de Software na FATEC.
-            </Text>
-          </View>
-          <Image
-            source={require("../assets/juliabeck.jpg")}
-            style={styles.membroFoto}
-            resizeMode="cover"
-          />
-        </View>
-
-        {/* Julia Loca — foto esquerda */}
-        <View style={styles.membroCard}>
-          <Image
-            source={require("../assets/julialoca.jpg")}
-            style={styles.membroFoto}
-            resizeMode="cover"
-          />
-          <View style={styles.membroTextoWrap}>
-            <Text style={styles.membroNome}>Júlia Vieira Locatelli de Sousa</Text>
-            <Text style={styles.membroTexto}>
-              Nasceu em 18 de setembro de 2008. Cursa Técnico em Desenvolvimento de Sistemas na ETEC Bento Quirino. Tem como meta ingressar em ADS na FATEC. Participou da OBMEP, OBS, OBAFOG, Hackathon de Robocode e Hackteen da Venturus.
-            </Text>
-          </View>
-        </View>
-
-      </View>
-
-      <View style={styles.divisor} />
-
-      {/* FOOTER */}
-      <View style={styles.footer}>
-        <Text style={styles.footerTxt}>@sipdus</Text>
-        <Text style={styles.footerTxt}>projetosipdus@gmail.com</Text>
-        <Text style={styles.footerTxt}>2026 • SIPDUS</Text>
-      </View>
-
-    </ScrollView>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+      <rect
+        x="2"
+        y="2"
+        width="20"
+        height="20"
+        rx="6"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      />
+      <circle cx="12" cy="12" r="4.2" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" />
+    </svg>
   );
 }
 
-const styles = StyleSheet.create({
+export default function Home({ setTela }) {
+  const sobreRef = useRef(null);
+  const integrantesRef = useRef(null);
+
+  const scrollPara = (ref) => {
+    ref.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const renderMembroCard = (membro) => (
+    <div style={styles.membroCard} key={membro.nome}>
+      <div style={styles.membroFotoWrap}>
+        <div
+          style={{
+            ...styles.membroFotoBloco,
+            backgroundColor: membro.cor,
+          }}
+        />
+        <img src={membro.foto} alt={membro.alt} style={styles.membroFoto} />
+      </div>
+
+      <div style={styles.membroNomeLinha}>
+        <span
+          style={{
+            ...styles.membroNomePill,
+            backgroundColor: `${membro.cor}20`,
+            color: membro.cor,
+          }}
+        >
+          {membro.nome}
+        </span>
+
+        <a
+          href={membro.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ ...styles.membroInstaLink, color: membro.cor }}
+        >
+          <IconInstagram size={18} />
+        </a>
+      </div>
+
+      <p style={styles.membroTexto}>{membro.texto}</p>
+    </div>
+  );
+
+  return (
+    <div
+      style={{ ...styles.container, ...styles.containerContent }}
+    >
+      {/* HEADER */}
+      <div style={styles.header}>
+        <div style={styles.headerLogoWrap}>
+          <a
+            href="https://www.instagram.com/sipdus/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={styles.headerInstaLink}
+          >
+            <IconInstagram size={34} />
+          </a>
+        </div>
+
+        <div style={styles.menuDireita}>
+          <button style={styles.menuItemBotao} onClick={() => scrollPara(integrantesRef)}>
+            <span style={styles.menuItem}>Integrantes</span>
+          </button>
+          <button style={styles.menuItemBotao} onClick={() => scrollPara(sobreRef)}>
+            <span style={styles.menuItem}>Sobre</span>
+          </button>
+          <button style={styles.botaoHeaderSecundario} onClick={() => setTela("cadastromedico")}>
+            <span style={styles.botaoHeaderSecundarioTxt}>Área do Profissional</span>
+          </button>
+          <button style={styles.botaoHeader} onClick={() => setTela("login")}>
+            <span style={styles.botaoHeaderTxt}>Medições</span>
+          </button>
+        </div>
+      </div>
+
+      {/* HERO */}
+      <div style={styles.hero}>
+        <div style={styles.heroBlob1}></div>
+        <div style={styles.heroBlob2}></div>
+        <img src={logoSipdus} alt="Sipdus" style={styles.heroLogo} />
+        <p style={styles.heroSubtitulo}>
+          <strong>Monitoramento não invasivo para um acompanhamento mais confortável e sem dor!</strong>
+        </p>
+      </div>
+
+      <div style={styles.divisor}></div>
+
+      {/* VÍDEO */}
+      <div style={styles.secaoVideo}>
+        <div style={styles.secaoConteudo}>
+          <div style={styles.secaoHeader}>
+            <h2 style={styles.secaoTitulo}>Veja o protótipo em ação</h2>
+            <div style={styles.linha}></div>
+          </div>
+
+          <div style={styles.videoWrapper}>
+            <video
+              src={videoTestes}
+              controls
+              poster={logoSipdus}
+              style={styles.video}
+            />
+          </div>
+        </div>
+      </div>
+
+      <div style={styles.divisor}></div>
+
+      {/* SOBRE */}
+      <div style={styles.secao} ref={sobreRef}>
+        <div style={styles.secaoConteudo}>
+          <div style={styles.secaoHeader}>
+            <h2 style={styles.secaoTitulo}>Sobre o Projeto</h2>
+            <div style={styles.linha}></div>
+          </div>
+
+          <p style={styles.secaoTexto}>
+            O Sipdus é um projeto desenvolvido com o objetivo de explorar métodos alternativos para o monitoramento da glicemia em pessoas com diabetes. A proposta surgiu a partir da necessidade de buscar soluções que tornem o acompanhamento diário mais confortável, reduzindo o desconforto causado pelas medições tradicionais que exigem perfurações frequentes.
+
+            Em fase experimental, o projeto apresenta uma alternativa tecnológica baseada em um dispositivo portátil, não invasivo e indolor, criado para auxiliar no controle da glicose de maneira mais simples e acessível. O Sipdus busca unir inovação e saúde, proporcionando uma experiência mais prática para o usuário e incentivando um acompanhamento mais frequente dos seus dados.
+          </p>
+
+          <p style={styles.secaoTexto}>
+            O protótipo utiliza o sensor óptico MAX30102, originalmente desenvolvido para aplicações de oximetria e frequência cardíaca. Por meio da técnica de fotopletismografia (PPG), o sensor realiza a captura de sinais ópticos do corpo humano, permitindo a obtenção de informações fisiológicas utilizadas pelo sistema.
+
+            Os dados coletados pelo dispositivo são processados pelo microcontrolador ESP32 e utilizados para a estimativa dos níveis de glicemia. A integração entre sensores, processamento de dados e algoritmos inteligentes permite o desenvolvimento de uma solução experimental voltada ao monitoramento mais confortável e eficiente.
+          </p>
+
+          <p style={styles.secaoTexto}>
+            Além do dispositivo físico, o Sipdus conta com um aplicativo desenvolvido para complementar a experiência do usuário. A aplicação permite receber e organizar os dados coletados pelo protótipo, possibilitando o acompanhamento das medições, visualização do histórico e acesso às informações de saúde de forma simples e intuitiva.
+
+            A comunicação entre hardware e software é realizada por meio da tecnologia Bluetooth Low Energy (BLE), permitindo a transmissão dos dados em tempo real. Dessa forma, o Sipdus apresenta uma solução integrada entre dispositivo e aplicativo, unindo mobilidade, tecnologia e praticidade para auxiliar no acompanhamento diário da glicemia.
+          </p>
+        </div>
+      </div>
+
+      <div style={styles.divisor}></div>
+
+      {/* OBJETIVO */}
+      <div style={styles.secao}>
+        <div style={styles.secaoConteudo}>
+          <div style={styles.secaoHeader}>
+            <h2 style={styles.secaoTitulo}>Objetivo</h2>
+            <div style={styles.linha}></div>
+          </div>
+
+          <p style={styles.secaoTexto}>
+            O principal objetivo do Sipdus é desenvolver uma solução tecnológica capaz de auxiliar no monitoramento da glicemia de forma mais confortável, prática e acessível para pessoas com diabetes. O projeto busca integrar um dispositivo portátil e um aplicativo de acompanhamento, criando uma alternativa complementar aos métodos tradicionais de medição.
+
+            A proposta é unir sensores, processamento de dados e uma aplicação mobile para facilitar o acompanhamento diário das informações de saúde. Dessa forma, o usuário pode acessar seus dados de maneira organizada, tornando o controle da glicemia mais simples e eficiente.
+          </p>
+
+          <p style={styles.secaoTexto}>
+            <strong>O Sipdus não tem como objetivo substituir as tecnologias existentes</strong>, mas oferecer uma ferramenta complementar que auxilie no acompanhamento da glicemia e reduza a necessidade de punções frequentes.
+
+            Por meio da integração entre hardware e software, o projeto busca aplicar a tecnologia não invasiva na área da saúde, proporcionando maior praticidade, autonomia e conforto aos usuários. Assim, o Sipdus contribui para um monitoramento mais acessível e uma melhor qualidade de vida para pessoas que convivem com a diabetes.
+          </p>
+        </div>
+      </div>
+
+      <div style={styles.divisor}></div>
+
+      {/* INTEGRANTES */}
+      <div style={styles.secao} ref={integrantesRef}>
+        <div style={styles.secaoConteudo}>
+          <div style={styles.secaoHeader}>
+            <h2 style={styles.secaoTitulo}>Integrantes</h2>
+            <div style={styles.linha}></div>
+          </div>
+
+          <div style={styles.membroGrid}>
+            {/* Coluna esquerda: 2 cards empilhados */}
+            <div style={styles.membroColuna}>
+              {renderMembroCard({
+                foto: fotoGiov,
+                alt: "Giovana",
+                nome: "Giovana Gomes de Souza",
+                texto:
+                  "Estudante do Técnico em Desenvolvimento de Sistemas na ETEC Bento Quirino, com interesse em tecnologia e desenvolvimento de soluções digitais. No projeto Sipdus, é responsável pelo desenvolvimento do aplicativo mobile, banco de dados e interface web, atuando na integração entre usuário e sistema.",
+                cor: "#24C1D8",
+                instagram: "https://www.instagram.com/gih__gomees/",
+              })}
+              {renderMembroCard({
+                foto: fotoJuliaBeck,
+                alt: "Julia",
+                nome: "Julia da Silva Rodrigues Ferreira",
+                texto:
+                  "Estudante do Técnico em Desenvolvimento de Sistemas, com interesse na área de tecnologia e desenvolvimento de dispositivos hardware. No projeto Sipdus, é responsável pelo desenvolvimento dos dispositivos físicos, incluindo a parte de sensores e integração com o sistema.",
+                cor: "#24C1D8",
+                instagram: "https://www.instagram.com/jubeckxz_/",
+              })}
+            </div>
+
+            {/* Coluna direita: 1 card centralizado entre os dois da esquerda */}
+            <div style={styles.membroColunaDireita}>
+              {renderMembroCard({
+                foto: fotoJuliaLoca,
+                alt: "Júlia",
+                nome: "Júlia Vieira Locatelli de Sousa",
+                texto:
+                  "Estudante do Técnico em Desenvolvimento de Sistemas, com participação em olimpíadas científicas e hackathons. No projeto Sipdus, atua no desenvolvimento do modelo de Machine Learning, responsável pelo processamento, análise e organização dos dados utilizados pelo sistema para auxiliar na estimativa dos resultados.",
+                cor: "#DC1429",
+                instagram: "https://www.instagram.com/juuh_locatelli/",
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style={styles.divisor}></div>
+
+      {/* FOOTER */}
+      <div style={styles.footer}>
+        <span style={styles.footerTxt}>@sipdus</span>
+        <span style={styles.footerTxt}>projetosipdus@gmail.com</span>
+        <span style={styles.footerTxt}>2026 • SIPDUS</span>
+      </div>
+    </div>
+  );
+}
+
+const styles = {
   container: {
-    flex: 1,
     backgroundColor: "#fff",
+    fontFamily: "'Hanken Grotesk', sans-serif",
+    width: "100%",
+    height: "100vh",
+    overflowY: "auto",
+    overflowX: "hidden",
   },
+
+  containerContent: {
+    minHeight: "100%",
+  },
+
   header: {
+    display: "flex",
     flexDirection: "row",
     alignItems: "center",
-    paddingTop: 48,
-    paddingBottom: 14,
-    paddingHorizontal: 24,
+    justifyContent: "space-between",
+    padding: "16px 40px",
     backgroundColor: "#fff",
-    borderBottomWidth: 1,
-    borderBottomColor: "#eee",
+    borderBottom: "1px solid #eee",
+    position: "sticky",
+    top: 0,
+    zIndex: 10,
+    width: "100%",
+    boxSizing: "border-box",
   },
-  menuDireita: {
-    flex: 1,
+
+  headerLogo: {
+    height: 40,
+    objectFit: "contain",
+  },
+
+  headerLogoWrap: {
+    display: "flex",
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "flex-end",
-    gap: 20,
+    gap: 10,
   },
+
+  headerInstaLink: {
+    display: "flex",
+    alignItems: "center",
+    color: "#DC1429",
+    textDecoration: "none",
+  },
+
+  menuDireita: {
+    display: "flex",
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 24,
+  },
+
+  menuItemBotao: {
+    background: "none",
+    border: "none",
+    cursor: "pointer",
+    padding: 0,
+  },
+
   menuItem: {
     color: "#111",
-    fontWeight: "700",
+    fontWeight: 700,
     fontSize: 14,
   },
+
   botaoHeader: {
     backgroundColor: "#DC1429",
-    paddingHorizontal: 16,
-    paddingVertical: 9,
+    padding: "9px 16px",
     borderRadius: 8,
+    border: "none",
+    cursor: "pointer",
   },
+
   botaoHeaderTxt: {
     color: "#fff",
-    fontWeight: "800",
+    fontWeight: 800,
     fontSize: 14,
   },
-  hero: {
-    backgroundColor: "#fff",
-    alignItems: "center",
-    paddingVertical: 40,
+
+  botaoHeaderSecundario: {
+    backgroundColor: "transparent",
+    padding: "8px 16px",
+    borderRadius: 8,
+    border: "1.5px solid #24C1D8",
+    cursor: "pointer",
   },
+
+  botaoHeaderSecundarioTxt: {
+    color: "#24C1D8",
+    fontWeight: 800,
+    fontSize: 14,
+  },
+
+  hero: {
+    position: "relative",
+    backgroundColor: "#fff",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    padding: "70px 20px",
+    overflow: "hidden",
+    width: "100%",
+    boxSizing: "border-box",
+  },
+
+  heroBlob1: {
+    position: "absolute",
+    width: 420,
+    height: 420,
+    borderRadius: "50%",
+    filter: "blur(90px)",
+    opacity: 0.15,
+    background: "#24C1D8",
+    top: -150,
+    left: -150,
+    zIndex: 0,
+  },
+
+  heroBlob2: {
+    position: "absolute",
+    width: 420,
+    height: 420,
+    borderRadius: "50%",
+    filter: "blur(90px)",
+    opacity: 0.15,
+    background: "#DC1429",
+    top: -100,
+    right: -150,
+    zIndex: 0,
+  },
+
   heroLogo: {
     width: 280,
     height: 200,
+    objectFit: "contain",
+    position: "relative",
+    zIndex: 1,
   },
-  secao: {
-    paddingHorizontal: 24,
-    paddingVertical: 32,
-  },
-  secaoHeader: {
-    marginBottom: 20,
-  },
-  secaoTitulo: {
-    fontSize: 28,
-    fontWeight: "900",
+
+  heroSubtitulo: {
+    marginTop: 12,
+    fontSize: 16,
     color: "#111",
+    textAlign: "center",
+    maxWidth: 500,
+    position: "relative",
+    zIndex: 1,
+  },
+
+  secao: {
+    position: "relative",
+    overflow: "hidden",
+    width: "100%",
+    padding: "100px 24px",
+    maxWidth: 1000,
+    margin: "0 auto",
+    boxSizing: "border-box",
+  },
+
+  secaoVideo: {
+    position: "relative",
+    overflow: "hidden",
+    padding: "100px 24px",
+    maxWidth: 1000,
+    margin: "0 auto",
+    width: "100%",
+    boxSizing: "border-box",
+  },
+
+  secaoConteudo: {
+    position: "relative",
+    zIndex: 1,
+  },
+
+  secaoHeader: {
+    width: "100%",
+    alignSelf: "flex-start",
+    marginBottom: 18,
+  },
+
+  secaoTitulo: {
+    fontFamily: "'Hanken Grotesk', sans-serif",
+    fontSize: 26,
+    fontWeight: 900,
+    color: "#111",
+    textAlign: "left",
+    marginTop: 0,
     marginBottom: 10,
   },
+
   linha: {
     height: 3,
     backgroundColor: "#DC1429",
     width: 50,
     borderRadius: 2,
   },
+
   secaoTexto: {
     color: "#111",
-    lineHeight: 26,
+    lineHeight: "24px",
     fontSize: 15,
     marginBottom: 14,
+    whiteSpace: "pre-line",
   },
+
   divisor: {
     height: 1,
     backgroundColor: "#eee",
-    marginHorizontal: 24,
+    margin: "0 24px",
   },
-  subTitulo: {
-    fontSize: 15,
-    fontWeight: "800",
-    color: "#111",
-    marginTop: 8,
-    marginBottom: 14,
-  },
-  techItem: {
+
+  membroGrid: {
+    display: "flex",
     flexDirection: "row",
-    alignItems: "flex-start",
-    gap: 12,
-    marginBottom: 16,
+    flexWrap: "wrap",
+    gap: 100,
+    justifyContent: "center",
+    alignItems: "center",
   },
-  techBullet: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: "#DC1429",
-    marginTop: 7,
-    flexShrink: 0,
+
+  membroColuna: {
+    display: "flex",
+    flexDirection: "column",
+    gap: 80,
   },
-  techNome: {
-    fontSize: 14,
-    fontWeight: "800",
-    color: "#111",
-    marginBottom: 3,
+
+  membroColunaDireita: {
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "center",
   },
-  techDesc: {
-    fontSize: 13,
-    color: "#111",
-    lineHeight: 21,
-  },
+
   membroCard: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "flex-start",
+    width: 320,
+    padding: 26,
+    backgroundColor: "#fff",
+    borderRadius: 20,
+    boxShadow: "0px 4px 20px rgba(0,0,0,0.08)",
+    border: "1px solid #f0f0f0",
+    boxSizing: "border-box",
+    transition: "margin-top 0.3s ease",
+  },
+
+  membroFotoWrap: {
+    position: "relative",
+    width: "100%",
+    height: 220,
+    marginBottom: 18,
+  },
+
+  membroFotoBloco: {
+    position: "absolute",
+    width: "90%",
+    height: "90%",
+    borderRadius: 18,
+    top: 14,
+    left: 14,
+    opacity: 0.25,
+  },
+
+  membroFoto: {
+    position: "relative",
+    zIndex: 1,
+    width: "100%",
+    height: "100%",
+    borderRadius: 18,
+    backgroundColor: "#f0f0f0",
+    objectFit: "cover",
+    border: "3px solid #fff",
+    boxShadow: "0px 4px 14px rgba(0,0,0,0.10)",
+  },
+
+  membroNomeLinha: {
+    display: "flex",
     flexDirection: "row",
     alignItems: "center",
-    gap: 18,
-    paddingVertical: 24,
+    gap: 8,
+    marginBottom: 10,
+    flexWrap: "wrap",
   },
-  membroDivisor: {
-    borderBottomWidth: 1,
-    borderBottomColor: "#eee",
+
+  membroNomePill: {
+    display: "inline-block",
+    fontSize: 12,
+    fontWeight: 800,
+    padding: "5px 12px",
+    borderRadius: 20,
   },
-  membroFoto: {
-    width: 90,
-    height: 90,
-    borderRadius: 45,
-    backgroundColor: "#f0f0f0",
-    flexShrink: 0,
+
+  membroInstaLink: {
+    display: "flex",
+    alignItems: "center",
+    textDecoration: "none",
   },
-  membroTextoWrap: {
-    flex: 1,
-  },
-  membroNome: {
-    fontSize: 15,
-    fontWeight: "800",
-    color: "#111",
-    marginBottom: 6,
-  },
+
   membroTexto: {
     fontSize: 13,
     color: "#111",
-    lineHeight: 21,
+    lineHeight: "21px",
   },
+
   footer: {
+    display: "flex",
+    flexDirection: "column",
     alignItems: "center",
-    paddingVertical: 32,
+    padding: "32px 0",
     gap: 4,
   },
+
   footerTxt: {
     color: "#111",
-    fontWeight: "700",
+    fontWeight: 700,
     fontSize: 13,
   },
-});
+
+  videoWrapper: {
+    width: "100%",
+    maxWidth: 640,
+    height: 380,
+    margin: "20px auto 0",
+    borderRadius: 24,
+    overflow: "hidden",
+    backgroundColor: "#000",
+    position: "relative",
+    boxShadow: "0px 8px 30px rgba(0,0,0,0.15)",
+  },
+
+  video: {
+    position: "absolute",
+    top: "50%",
+    left: "50%",
+    width: 380,
+    height: 640,
+    transform: "translate(-50%, -50%) rotate(90deg)",
+    objectFit: "cover",
+    backgroundColor: "#000",
+  },
+};

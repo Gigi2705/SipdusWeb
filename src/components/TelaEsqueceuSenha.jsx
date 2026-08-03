@@ -1,94 +1,154 @@
 import React, { useState } from "react";
-import {
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  StyleSheet,
-  Image,
-} from "react-native";
+import { sendPasswordResetEmail } from "firebase/auth";
+import { auth } from "./firebaseConfig";
+import logoSipdus from "../assets/sipdus_logo.png";
 
 export default function TelaEsqueceuSenha({ setTela }) {
+  const [email, setEmail] = useState("");
   const [enviado, setEnviado] = useState(false);
+  const [erro, setErro] = useState("");
+  const [carregando, setCarregando] = useState(false);
 
-  const handleEnviar = () => {
-    setEnviado(true);
-    setTimeout(() => {
-      setEnviado(false);
-      setTela("login");
-    }, 3000);
+  const handleEnviar = async () => {
+    setErro("");
+
+    if (!email.trim()) {
+      setErro("Informe seu email.");
+      return;
+    }
+
+    setCarregando(true);
+    try {
+      await sendPasswordResetEmail(auth, email.trim());
+      setCarregando(false);
+      setEnviado(true);
+      setTimeout(() => {
+        setEnviado(false);
+        setTela("login");
+      }, 3000);
+    } catch (error) {
+      setCarregando(false);
+      // Por segurança, o Firebase às vezes não revela se o email existe ou não.
+      // Mesmo assim tratamos os erros mais comuns:
+      switch (error.code) {
+        case "auth/invalid-email":
+          setErro("Email inválido.");
+          break;
+        case "auth/user-not-found":
+          setErro("Não encontramos uma conta com esse email.");
+          break;
+        default:
+          setErro("Não foi possível enviar o link. Tente novamente.");
+      }
+    }
   };
 
   return (
-    <View style={styles.container}>
-      <View style={styles.card}>
+    <div style={styles.container}>
+      {/* Blobs de fundo */}
+      <div style={styles.blob1}></div>
+      <div style={styles.blob2}></div>
 
-        <Image
-          source={require("../assets/sipdus_logo.png")}
-          style={styles.logo}
-          resizeMode="contain"
-        />
+      <div style={styles.card}>
+        <img src={logoSipdus} alt="Sipdus" style={styles.logo} />
 
         {enviado && (
-          <View style={styles.notificacao}>
-            <Text style={styles.notificacaoTexto}>
+          <div style={styles.notificacao}>
+            <span style={styles.notificacaoTexto}>
               ✓ Link de redefinição enviado! Verifique seu e-mail.
-            </Text>
-          </View>
+            </span>
+          </div>
         )}
 
-        <View style={styles.header}>
-          <TouchableOpacity onPress={() => setTela("login")}>
-            <Text style={styles.voltar}>←</Text>
-          </TouchableOpacity>
-          <Text style={styles.titulo}>Recuperar senha</Text>
-        </View>
+        {erro && (
+          <div style={styles.avisoErro}>
+            <span style={styles.avisoErroTexto}>{erro}</span>
+          </div>
+        )}
 
-        <Text style={styles.descricao}>
+        <div style={styles.header}>
+          <button style={styles.voltarBotao} onClick={() => setTela("login")}>
+            <span style={styles.voltar}>←</span>
+          </button>
+          <span style={styles.titulo}>Recuperar senha</span>
+        </div>
+
+        <p style={styles.descricao}>
           Informe o e-mail cadastrado e enviaremos um link para você redefinir sua senha.
-        </Text>
+        </p>
 
-        <Text style={styles.label}>Email</Text>
-
-        <TextInput
-          placeholder="@gmail.com"
-          placeholderTextColor="#9A8B80"
-          keyboardType="email-address"
-          autoCapitalize="none"
+        <label style={styles.label}>Email</label>
+        <input
           style={styles.input}
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          autoCapitalize="none"
         />
 
-        <TouchableOpacity style={styles.botao} onPress={handleEnviar}>
-          <Text style={styles.textoBotao}>Enviar link</Text>
-        </TouchableOpacity>
-
-      </View>
-    </View>
+        <button style={styles.botao} onClick={handleEnviar} disabled={carregando}>
+          <span style={styles.textoBotao}>{carregando ? "Enviando..." : "Enviar link"}</span>
+        </button>
+      </div>
+    </div>
   );
 }
 
-const styles = StyleSheet.create({
+const styles = {
   container: {
-    flex: 1,
-    backgroundColor: "#24C1D8",
+    minHeight: "100vh",
+    width: "100%",
+    backgroundColor: "#f7f9fc",
+    display: "flex",
     justifyContent: "center",
     alignItems: "center",
+    position: "relative",
+    overflow: "hidden",
+    fontFamily: "'Hanken Grotesk', sans-serif",
+  },
+
+  blob1: {
+    position: "absolute",
+    width: 420,
+    height: 420,
+    borderRadius: "50%",
+    filter: "blur(90px)",
+    opacity: 0.15,
+    background: "#24C1D8",
+    top: -120,
+    left: -120,
+    zIndex: 0,
+  },
+  blob2: {
+    position: "absolute",
+    width: 480,
+    height: 480,
+    borderRadius: "50%",
+    filter: "blur(90px)",
+    opacity: 0.15,
+    background: "#DC1429",
+    bottom: -160,
+    right: -140,
+    zIndex: 0,
   },
 
   card: {
+    position: "relative",
+    zIndex: 1,
     width: 350,
-    backgroundColor: "#FFFFFF",
-    borderRadius: 14,
+    background: "rgba(255, 255, 255, 0.95)",
+    backdropFilter: "blur(10px)",
+    boxShadow: "0px 4px 20px rgba(0,0,0,0.08)",
+    borderRadius: 16,
     padding: 28,
-    borderWidth: 1,
-    borderColor: "#24C1D8",
   },
 
   logo: {
     width: 200,
     height: 140,
-    alignSelf: "center",
-    marginBottom: 18,
+    objectFit: "contain",
+    display: "block",
+    margin: "0 auto 18px auto",
   },
 
   notificacao: {
@@ -96,8 +156,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     padding: 12,
     marginBottom: 16,
-    borderWidth: 1,
-    borderColor: "#34a853",
+    border: "1px solid #34a853",
   },
 
   notificacaoTexto: {
@@ -105,13 +164,37 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: "bold",
     textAlign: "center",
+    display: "block",
+  },
+
+  avisoErro: {
+    backgroundColor: "#fdeaea",
+    borderRadius: 8,
+    padding: 10,
+    marginBottom: 16,
+  },
+
+  avisoErroTexto: {
+    color: "#c62828",
+    fontSize: 12,
+    fontWeight: "bold",
+    display: "block",
+    textAlign: "center",
   },
 
   header: {
+    display: "flex",
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
     marginBottom: 10,
+  },
+
+  voltarBotao: {
+    background: "none",
+    border: "none",
+    cursor: "pointer",
+    padding: 0,
   },
 
   voltar: {
@@ -122,37 +205,44 @@ const styles = StyleSheet.create({
   titulo: {
     fontSize: 17,
     fontWeight: "bold",
-    color: "#4A3428",
+    color: "#000000",
   },
 
   descricao: {
     fontSize: 13,
-    color: "#9A8B80",
-    lineHeight: 20,
+    color: "#666666",
+    lineHeight: "20px",
     marginBottom: 24,
+    marginTop: 0,
   },
 
   label: {
+    display: "block",
     fontSize: 15,
-    color: "#6B5245",
+    color: "#000000",
     marginBottom: 8,
   },
 
   input: {
+    width: "100%",
     backgroundColor: "#F0EEEE",
+    border: "none",
     borderRadius: 8,
-    paddingHorizontal: 14,
+    padding: "0 14px",
     height: 40,
     marginBottom: 28,
-    color: "#4A3428",
+    color: "#000000",
+    boxSizing: "border-box",
+    outline: "none",
   },
 
   botao: {
+    width: "100%",
     backgroundColor: "#DC1429",
     height: 50,
     borderRadius: 8,
-    justifyContent: "center",
-    alignItems: "center",
+    border: "none",
+    cursor: "pointer",
     marginTop: 8,
   },
 
@@ -160,5 +250,5 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
     fontWeight: "bold",
     fontSize: 16,
-  }
-});
+  },
+};
