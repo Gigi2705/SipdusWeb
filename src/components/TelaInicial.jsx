@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import logoSipdus from "../assets/sipdus_logo.png";
 import fotoGiov from "../assets/giov.jpg";
 import fotoJuliaBeck from "../assets/juliabeck.jpg";
@@ -26,9 +26,21 @@ function IconInstagram({ size = 22 }) {
 export default function Home({ setTela }) {
   const sobreRef = useRef(null);
   const integrantesRef = useRef(null);
+  const videoRef = useRef(null);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   const scrollPara = (ref) => {
     ref.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const togglePlay = () => {
+    if (videoRef.current.paused) {
+      videoRef.current.play();
+      setIsPlaying(true);
+    } else {
+      videoRef.current.pause();
+      setIsPlaying(false);
+    }
   };
 
   const renderMembroCard = (membro) => (
@@ -123,11 +135,15 @@ export default function Home({ setTela }) {
 
           <div style={styles.videoWrapper}>
             <video
+              ref={videoRef}
               src={videoTestes}
-              controls
               poster={logoSipdus}
               style={styles.video}
+              onClick={togglePlay}
             />
+            <button style={styles.playButton} onClick={togglePlay}>
+              {isPlaying ? "⏸" : "▶"}
+            </button>
           </div>
         </div>
       </div>
@@ -589,5 +605,25 @@ const styles = {
     transform: "translate(-50%, -50%) rotate(90deg)",
     objectFit: "cover",
     backgroundColor: "#000",
+    cursor: "pointer",
+  },
+
+  playButton: {
+    position: "absolute",
+    bottom: 16,
+    left: "50%",
+    transform: "translateX(-50%)",
+    zIndex: 2,
+    width: 48,
+    height: 48,
+    borderRadius: "50%",
+    border: "none",
+    backgroundColor: "rgba(0,0,0,0.6)",
+    color: "#fff",
+    fontSize: 20,
+    cursor: "pointer",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
   },
 };
