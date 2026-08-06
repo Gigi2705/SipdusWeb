@@ -2,15 +2,29 @@ import React, { useState, useEffect, useMemo } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { ref, onValue } from "firebase/database";
 import { auth, database } from "./firebaseConfig";
+import { Line } from "react-chartjs-2";
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  Title,
+  Tooltip,
+  Legend,
+  Filler
+} from "chart.js";
 
-// ==========================================================================
-// ASSUNÇÕES SOBRE O BANCO (ajuste se os nomes reais forem diferentes):
-// - usuarios/{uid} -> { nome, ... }
-// - leituras/{id}  -> { usuario_id, timestamp, data_hora, bpm, glicemia, spo2 }
-//   Como só existe leitura em jejum (não há registro de pós-prandial), o
-//   card de Glicemia usa a mesma faixa de referência em jejum (70–99 mg/dL)
-//   usada no resto do app, em vez da faixa "70–130 mg/dL" do mock original.
-// ==========================================================================
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  Title,
+  Tooltip,
+  Legend,
+  Filler
+);
 
 function iniciaisPorNome(nome) {
   if (!nome) return "--";
@@ -24,10 +38,10 @@ export default function TelaDashboard({ setTela }) {
   const [uid, setUid] = useState(null);
   const [dadosUsuario, setDadosUsuario] = useState(null);
   const [leituras, setLeituras] = useState({});
-  const [dadosMedico, setDadosMedico] = useState(null); // null = ainda não buscou / não tem médico
+  const [dadosMedico, setDadosMedico] = useState(null);
   const [erro, setErro] = useState("");
+  const [emailCopiado, setEmailCopiado] = useState(false);
 
-  // descobre quem está logado
   useEffect(() => {
     const cancelar = onAuthStateChanged(auth, (user) => {
       if (user) {
@@ -40,7 +54,6 @@ export default function TelaDashboard({ setTela }) {
     return () => cancelar();
   }, [setTela]);
 
-  // busca os dados assim que souber quem é o usuário
   useEffect(() => {
     if (!uid) return;
 
@@ -60,11 +73,10 @@ export default function TelaDashboard({ setTela }) {
     };
   }, [uid]);
 
-  // busca os dados do médico responsável assim que souber quem é (medico_id)
   useEffect(() => {
     const medicoId = dadosUsuario?.medico_id;
     if (!medicoId) {
-      setDadosMedico(dadosUsuario ? false : null); // false = paciente não tem médico vinculado
+      setDadosMedico(dadosUsuario ? false : null);
       return;
     }
     const medicoRef = ref(database, `medicos_publicos/${medicoId}`);
@@ -142,8 +154,96 @@ export default function TelaDashboard({ setTela }) {
     ].map((m) => ({ ...m, status: m.statusOk ? "Normal" : "Atenção" }));
   }, [ultima]);
 
+  const dadosGrafico = useMemo(() => {
+    if (leiturasDoUsuario.length === 0) return null;
+
+    const ultimasLeituras = leiturasDoUsuario.slice(-10);
+
+    return {
+      labels: ultimasLeituras.map((l) => {
+        const data = new Date(l.timestamp * 1000);
+        return data.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) + 
+               " " + data.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      }),
+      datasets: [
+        {
+          label: "Glicemia (mg/dL)",
+          data: ultimasLeituras.map((l) => l.glicemia),
+          borderColor: "#854F0B",
+          backgroundColor: "rgba(133, 79, 11, 0.1)",
+          borderWidth: 2,
+          pointBackgroundColor: "#854F0B",
+          pointBorderColor: "#fff",
+          pointBorderWidth: 2,
+          pointRadius: 5,
+          pointHoverRadius: 7,
+          tension: 0.4,
+          fill: true,
+        },
+      ],
+    };
+  }, [leiturasDoUsuario]);
+
+  const opcoesGrafico = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        display: false,
+      },
+      tooltip: {
+        backgroundColor: "#fff",
+        titleColor: "#333",
+        bodyColor: "#854F0B",
+        borderColor: "#ddd",
+        borderWidth: 1,
+        padding: 12,
+        cornerRadius: 8,
+        displayColors: false,
+        callbacks: {
+          label: (context) => `${context.parsed.y} mg/dL`,
+        },
+      },
+    },
+    scales: {
+      x: {
+        grid: {
+          display: false,
+        },
+        ticks: {
+          font: {
+            size: 11,
+          },
+          color: "#888",
+        },
+      },
+      y: {
+        min: 50,
+        max: 150,
+        grid: {
+          color: "rgba(0, 0, 0, 0.05)",
+        },
+        ticks: {
+          font: {
+            size: 11,
+          },
+          color: "#888",
+          callback: (value) => value + " mg/dL",
+        },
+      },
+    },
+  };
+
   const nomeUsuario = dadosUsuario?.nome || "";
   const primeiroNome = nomeUsuario.split(" ")[0] || "";
+
+  const copiarEmail = () => {
+    if (dadosMedico?.email) {
+      navigator.clipboard.writeText(dadosMedico.email);
+      setEmailCopiado(true);
+      setTimeout(() => setEmailCopiado(false), 2000);
+    }
+  };
 
   return (
     <div style={styles.container}>
@@ -158,6 +258,20 @@ export default function TelaDashboard({ setTela }) {
         }
         @media (max-width: 620px) {
           .grid-metricas { grid-template-columns: 1fr; }
+        }
+        
+        ::-webkit-scrollbar {
+          width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+          background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+          background: #ccc;
+          border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+          background: #aaa;
         }
       `}</style>
 
@@ -195,7 +309,15 @@ export default function TelaDashboard({ setTela }) {
             {dadosMedico && (
               <>
                 <p style={styles.medicoNome}>{dadosMedico.nome}</p>
-                <p style={styles.medicoTexto}>{dadosMedico.email}</p>
+                <div 
+                  style={styles.emailContainer}
+                  onClick={copiarEmail}
+                  title="Clique para copiar o email"
+                >
+                  <p style={styles.medicoTexto}>{dadosMedico.email}</p>
+                  <span style={styles.copyIcon}>{emailCopiado ? "✅" : "📋"}</span>
+                  {emailCopiado && <span style={styles.copyFeedback}>Copiado!</span>}
+                </div>
               </>
             )}
           </div>
@@ -248,6 +370,18 @@ export default function TelaDashboard({ setTela }) {
               ))}
             </div>
 
+            {dadosGrafico && (
+              <div style={styles.graficoCard}>
+                <div style={styles.graficoHeader}>
+                  <h3 style={styles.graficoTitulo}>Histórico de Glicemia</h3>
+                  <span style={styles.graficoSubtitulo}>Últimas {leiturasDoUsuario.slice(-10).length} medições</span>
+                </div>
+                <div style={styles.graficoContainer}>
+                  <Line data={dadosGrafico} options={opcoesGrafico} />
+                </div>
+              </div>
+            )}
+
             <p style={styles.ultimaAtt}>Última atualização: {ultima.data_hora}</p>
           </>
         )}
@@ -267,13 +401,43 @@ const styles = {
   },
   blob1: { position: "absolute", width: 560, height: 560, borderRadius: "50%", filter: "blur(110px)", opacity: 0.15, background: "#24C1D8", top: -160, left: -160, zIndex: 0 },
   blob2: { position: "absolute", width: 620, height: 620, borderRadius: "50%", filter: "blur(110px)", opacity: 0.15, background: "#DC1429", bottom: -200, right: -180, zIndex: 0 },
-  conteudo: { position: "relative", zIndex: 1, maxWidth: 1120, margin: "0 auto", padding: "36px 40px 40px 40px", boxSizing: "border-box", overflowY: "auto", height: "calc(100vh - 96px)" },
+  conteudo: { 
+    position: "relative", 
+    zIndex: 1, 
+    maxWidth: 1120, 
+    margin: "0 auto", 
+    padding: "36px 20px 40px 20px", 
+    boxSizing: "border-box", 
+    overflowY: "auto", 
+    height: "calc(100vh - 96px)",
+    scrollbarWidth: "thin",
+    scrollbarColor: "#ccc transparent"
+  },
   avisoCarregando: { fontSize: 14, color: "#888", padding: "12px 4px" },
   avisoErro: { fontSize: 14, color: "#c62828", backgroundColor: "#fdeaea", borderRadius: 10, padding: "12px 16px", marginBottom: 16 },
   medicoCard: { backgroundColor: "#fff", borderRadius: 14, boxShadow: "0px 2px 12px rgba(0,0,0,0.05)", padding: "16px 20px", marginBottom: 24, boxSizing: "border-box" },
   medicoLabel: { fontSize: 12, color: "#888888", margin: "0 0 6px 0", fontWeight: 600 },
   medicoNome: { fontSize: 16, fontWeight: "bold", color: "#000", margin: 0 },
-  medicoTexto: { fontSize: 13, color: "#666", margin: "2px 0 0 0" },
+  medicoTexto: { fontSize: 13, color: "#666", margin: 0 },
+  emailContainer: { 
+    display: "flex", 
+    alignItems: "center", 
+    gap: 8, 
+    marginTop: 4,
+    cursor: "pointer",
+    padding: "4px 0",
+    borderRadius: 6,
+    transition: "background-color 0.2s"
+  },
+  copyIcon: { fontSize: 14, cursor: "pointer" },
+  copyFeedback: { 
+    fontSize: 12, 
+    color: "#1e7e34", 
+    fontWeight: 600,
+    backgroundColor: "#e6f4ea",
+    padding: "2px 8px",
+    borderRadius: 12
+  },
   header: { position: "relative", zIndex: 2, backgroundColor: "#ffffff", boxShadow: "0px 2px 16px rgba(0,0,0,0.06)" },
   headerConteudo: { maxWidth: 1120, margin: "0 auto", padding: "24px 40px", boxSizing: "border-box", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   topNome: { fontSize: 30, fontWeight: "bold", color: "#000000", margin: 0 },
@@ -298,4 +462,32 @@ const styles = {
   miniLabel: { fontSize: 12, color: "#888888", margin: 0 },
   miniValor: { fontSize: 18, fontWeight: "bold", margin: "3px 0 0 0" },
   ultimaAtt: { textAlign: "center", color: "#888888", fontSize: 12, marginTop: 28 },
+  graficoCard: {
+    backgroundColor: "#fff",
+    borderRadius: 18,
+    boxShadow: "0px 4px 20px rgba(0,0,0,0.06)",
+    padding: 28,
+    marginTop: 24,
+    boxSizing: "border-box",
+  },
+  graficoHeader: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 24,
+  },
+  graficoTitulo: {
+    fontSize: 18,
+    fontWeight: "bold",
+    color: "#000",
+    margin: 0,
+  },
+  graficoSubtitulo: {
+    fontSize: 13,
+    color: "#888",
+  },
+  graficoContainer: {
+    height: 350,
+    width: "100%",
+  },
 };

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
 import logoSipdus from "../assets/sipdus_logo.png";
 import fotoGiov from "../assets/giov.jpg";
 import fotoJuliaBeck from "../assets/juliabeck.jpg";
@@ -26,21 +26,9 @@ function IconInstagram({ size = 22 }) {
 export default function Home({ setTela }) {
   const sobreRef = useRef(null);
   const integrantesRef = useRef(null);
-  const videoRef = useRef(null);
-  const [isPlaying, setIsPlaying] = useState(false);
 
   const scrollPara = (ref) => {
     ref.current?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const togglePlay = () => {
-    if (videoRef.current.paused) {
-      videoRef.current.play();
-      setIsPlaying(true);
-    } else {
-      videoRef.current.pause();
-      setIsPlaying(false);
-    }
   };
 
   const renderMembroCard = (membro) => (
@@ -81,9 +69,7 @@ export default function Home({ setTela }) {
   );
 
   return (
-    <div
-      style={{ ...styles.container, ...styles.containerContent }}
-    >
+    <div style={{ ...styles.container, ...styles.containerContent }}>
       {/* HEADER */}
       <div style={styles.header}>
         <div style={styles.headerLogoWrap}>
@@ -125,28 +111,29 @@ export default function Home({ setTela }) {
 
       <div style={styles.divisor}></div>
 
-      {/* VÍDEO */}
-      <div style={styles.secaoVideo}>
-        <div style={styles.secaoConteudo}>
-          <div style={styles.secaoHeader}>
-            <h2 style={styles.secaoTitulo}>Veja o protótipo em ação</h2>
-            <div style={styles.linha}></div>
-          </div>
+       {/* VÍDEO */}
+<div style={styles.secaoVideo}>
+  <div style={styles.secaoConteudo}>
+    <div style={styles.secaoHeader}>
+      <h2 style={styles.secaoTitulo}>Veja o protótipo em ação</h2>
+      <div style={styles.linha}></div>
+    </div>
 
-          <div style={styles.videoWrapper}>
-            <video
-              ref={videoRef}
-              src={videoTestes}
-              poster={logoSipdus}
-              style={styles.video}
-              onClick={togglePlay}
-            />
-            <button style={styles.playButton} onClick={togglePlay}>
-              {isPlaying ? "⏸" : "▶"}
-            </button>
-          </div>
-        </div>
-      </div>
+    <div style={{ maxWidth: 640, margin: "0 auto" }}>
+      <video 
+        controls
+        style={{ 
+          width: "100%", 
+          borderRadius: 16,
+          boxShadow: "0 8px 30px rgba(0,0,0,0.15)"
+        }}
+      >
+        <source src={videoTestes} type="video/mp4" />
+        Seu navegador não suporta o vídeo.
+      </video>
+    </div>
+  </div>
+</div>
 
       <div style={styles.divisor}></div>
 
@@ -213,7 +200,6 @@ export default function Home({ setTela }) {
           </div>
 
           <div style={styles.membroGrid}>
-            {/* Coluna esquerda: 2 cards empilhados */}
             <div style={styles.membroColuna}>
               {renderMembroCard({
                 foto: fotoGiov,
@@ -235,7 +221,6 @@ export default function Home({ setTela }) {
               })}
             </div>
 
-            {/* Coluna direita: 1 card centralizado entre os dois da esquerda */}
             <div style={styles.membroColunaDireita}>
               {renderMembroCard({
                 foto: fotoJuliaLoca,
@@ -582,48 +567,5 @@ const styles = {
     color: "#111",
     fontWeight: 700,
     fontSize: 13,
-  },
-
-  videoWrapper: {
-    width: "100%",
-    maxWidth: 640,
-    height: 380,
-    margin: "20px auto 0",
-    borderRadius: 24,
-    overflow: "hidden",
-    backgroundColor: "#000",
-    position: "relative",
-    boxShadow: "0px 8px 30px rgba(0,0,0,0.15)",
-  },
-
-  video: {
-    position: "absolute",
-    top: "50%",
-    left: "50%",
-    width: 380,
-    height: 640,
-    transform: "translate(-50%, -50%) rotate(90deg)",
-    objectFit: "cover",
-    backgroundColor: "#000",
-    cursor: "pointer",
-  },
-
-  playButton: {
-    position: "absolute",
-    bottom: 16,
-    left: "50%",
-    transform: "translateX(-50%)",
-    zIndex: 2,
-    width: 48,
-    height: 48,
-    borderRadius: "50%",
-    border: "none",
-    backgroundColor: "rgba(0,0,0,0.6)",
-    color: "#fff",
-    fontSize: 20,
-    cursor: "pointer",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
   },
 };
