@@ -36,7 +36,7 @@ O **SipdusWeb** é a plataforma web do projeto Sipdus, um sistema de monitoramen
 
 ## Metodologia
 
-O desenvolvimento foi conduzido com **reuniões semanais de alinhamento** entre os integrantes, nas quais eram definidas as tarefas de cada área (mobile, hardware e design) e revisadas as entregas da semana anterior. O trabalho foi dividido por especialidade, com **versionamento de código no GitHub** e **desenvolvimento incremental**, testando cada funcionalidade antes de avançar para a próxima etapa.
+O desenvolvimento foi conduzido com **reuniões semanais de alinhamento** entre as integrantes, nas quais eram definidas as tarefas de cada área (mobile, hardware e design) e revisadas as entregas da semana anterior.
 
 Etapas principais:
 1. Levantamento do problema e definição do escopo da plataforma web;
@@ -63,7 +63,7 @@ Etapas principais:
 ## Aplicação online e ambiente de implementação
 
 ### Link de acesso
-🔗 **https://sipdus-qnzew9olu-giovanas-projects-936114ef.vercel.app**
+🔗 **https://sipdus-web.vercel.app/**
 
 ### Ambiente de implementação
 
