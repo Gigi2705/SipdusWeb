@@ -3,13 +3,13 @@ import { getDatabase } from "firebase/database";
 import { getAuth } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAkl7DWkTnSGmzhijdzryn92kdHMkBY0o0",
-  authDomain: "sipdus-tcc.firebaseapp.com",
-  databaseURL: "https://sipdus-tcc-default-rtdb.firebaseio.com",
-  projectId: "sipdus-tcc",
-  storageBucket: "sipdus-tcc.firebasestorage.app",
-  messagingSenderId: "1074083219979",
-  appId: "1:1074083219979:web:36ccd9d694fb0a984f550e"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  databaseURL: import.meta.env.VITE_FIREBASE_DATABASE_URL,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID
 };
 
 const app = initializeApp(firebaseConfig);

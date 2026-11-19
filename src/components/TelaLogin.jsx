@@ -27,7 +27,6 @@ export default function TelaLogin({ setTela }) {
       const credencial = await signInWithEmailAndPassword(auth, email.trim(), senha);
 
       if (!credencial.user.emailVerified) {
-        // guarda a referência pra permitir reenviar o email, e desloga
         setUsuarioNaoVerificado(credencial.user);
         await signOut(auth);
         setErro("Você ainda não confirmou seu email. Verifique sua caixa de entrada (e o spam).");
@@ -67,7 +66,6 @@ export default function TelaLogin({ setTela }) {
 
   return (
     <div style={styles.container}>
-      {/* Blobs de fundo */}
       <div style={styles.blob1}></div>
       <div style={styles.blob2}></div>
 
@@ -125,6 +123,11 @@ export default function TelaLogin({ setTela }) {
 
         <button style={styles.esqueceuBotao} onClick={() => setTela("esqueceu")}>
           <span style={styles.esqueceu}>Esqueceu sua senha?</span>
+        </button>
+
+        {/* 👇 BOTÃO NOVO */}
+        <button style={styles.voltarBotao} onClick={() => setTela("inicio")}>
+          <span style={styles.voltarTexto}>← Voltar ao site</span>
         </button>
       </div>
     </div>
@@ -320,6 +323,23 @@ const styles = {
     textAlign: "center",
     color: "#DC1429",
     fontWeight: "bold",
+    fontSize: 13,
+    display: "block",
+  },
+
+  // 👇 ESTILOS NOVOS
+  voltarBotao: {
+    background: "none",
+    border: "none",
+    cursor: "pointer",
+    width: "100%",
+    marginTop: 10,
+    padding: 0,
+  },
+
+  voltarTexto: {
+    textAlign: "center",
+    color: "#666",
     fontSize: 13,
     display: "block",
   },

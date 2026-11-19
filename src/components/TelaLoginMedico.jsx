@@ -70,7 +70,17 @@ export default function TelaLoginMedico({ setTela }) {
         <img src={logoSipdus} alt="Sipdus" style={styles.logo} />
 
         <p style={styles.titulo}>Área do Profissional</p>
-        <p style={styles.subtitulo}>Entre com sua conta de médico cadastrada</p>
+        <p style={styles.subtitulo}>Acesse sua conta de médico</p>
+
+        {/* ABAS PARA ALTERNAR */}
+        <div style={styles.tabs}>
+          <button style={styles.tabAtiva}>
+            <span style={styles.textoTabAtiva}>Entrar</span>
+          </button>
+          <button style={styles.tab} onClick={() => setTela("cadastromedico")}>
+            <span style={styles.textoTab}>Criar conta</span>
+          </button>
+        </div>
 
         {erro && (
           <div style={styles.avisoErro}>
@@ -135,6 +145,33 @@ const styles = {
   logo: { width: 200, height: 140, objectFit: "contain", display: "block", margin: "0 auto 12px auto" },
   titulo: { fontSize: 17, fontWeight: "bold", color: "#000", textAlign: "center", margin: "0 0 4px 0" },
   subtitulo: { fontSize: 12, color: "#666", textAlign: "center", margin: "0 0 20px 0" },
+  
+  // ESTILOS DAS ABAS
+  tabs: {
+    display: "flex",
+    flexDirection: "row",
+    backgroundColor: "#F0EEEE",
+    borderRadius: 8,
+    marginBottom: 20,
+    overflow: "hidden",
+  },
+  tabAtiva: {
+    flex: 1,
+    backgroundColor: "#FFFFFF",
+    padding: "8px 0",
+    border: "none",
+    cursor: "pointer",
+  },
+  tab: {
+    flex: 1,
+    backgroundColor: "transparent",
+    padding: "8px 0",
+    border: "none",
+    cursor: "pointer",
+  },
+  textoTabAtiva: { fontWeight: "bold", color: "#185FA5", fontSize: 13 },
+  textoTab: { color: "#666", fontSize: 13 },
+
   avisoErro: { backgroundColor: "#fdeaea", borderRadius: 8, padding: 10, marginBottom: 16 },
   avisoErroTexto: { color: "#c62828", fontSize: 12, fontWeight: "bold", display: "block", textAlign: "center" },
   label: { display: "block", fontSize: 15, color: "#000000", marginBottom: 8 },

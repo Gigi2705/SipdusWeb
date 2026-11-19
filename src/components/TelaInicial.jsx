@@ -5,20 +5,30 @@ import fotoJuliaBeck from "../assets/juliabeck.jpg";
 import fotoJuliaLoca from "../assets/julialoca.jpg";
 import videoTestes from "../assets/testes_sipdus.mp4";
 
+// Ícones para dar um ar mais profissional
 function IconInstagram({ size = 22 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-      <rect
-        x="2"
-        y="2"
-        width="20"
-        height="20"
-        rx="6"
-        stroke="currentColor"
-        strokeWidth="1.8"
-      />
+      <rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" strokeWidth="1.8" />
       <circle cx="12" cy="12" r="4.2" stroke="currentColor" strokeWidth="1.8" />
       <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" />
+    </svg>
+  );
+}
+
+function IconMaleta({ size = 18 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+    </svg>
+  );
+}
+
+function IconMonitor({ size = 18 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
     </svg>
   );
 }
@@ -46,32 +56,15 @@ export default function Home({ setTela }) {
   const renderMembroCard = (membro) => (
     <div style={styles.membroCard} key={membro.nome}>
       <div style={styles.membroFotoWrap}>
-        <div
-          style={{
-            ...styles.membroFotoBloco,
-            backgroundColor: membro.cor,
-          }}
-        />
+        <div style={{ ...styles.membroFotoBloco, backgroundColor: membro.cor }} />
         <img src={membro.foto} alt={membro.alt} style={styles.membroFoto} />
       </div>
 
       <div style={styles.membroNomeLinha}>
-        <span
-          style={{
-            ...styles.membroNomePill,
-            backgroundColor: `${membro.cor}20`,
-            color: membro.cor,
-          }}
-        >
+        <span style={{ ...styles.membroNomePill, backgroundColor: `${membro.cor}15`, color: membro.cor }}>
           {membro.nome}
         </span>
-
-        <a
-          href={membro.instagram}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ ...styles.membroInstaLink, color: membro.cor }}
-        >
+        <a href={membro.instagram} target="_blank" rel="noopener noreferrer" style={{ ...styles.membroInstaLink, color: membro.cor }}>
           <IconInstagram size={18} />
         </a>
       </div>
@@ -81,46 +74,57 @@ export default function Home({ setTela }) {
   );
 
   return (
-    <div
-      style={{ ...styles.container, ...styles.containerContent }}
-    >
-      {/* HEADER */}
+    <div style={{ ...styles.container, ...styles.containerContent }}>
+      {/* HEADER PROFISSIONAL E ACOLHEDOR */}
       <div style={styles.header}>
         <div style={styles.headerLogoWrap}>
-          <a
-            href="https://www.instagram.com/sipdus/"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={styles.headerInstaLink}
-          >
-            <IconInstagram size={34} />
+          <a href="https://www.instagram.com/sipdus/" target="_blank" rel="noopener noreferrer" style={styles.headerInstaLink}>
+            <IconInstagram size={28} />
           </a>
         </div>
 
         <div style={styles.menuDireita}>
           <button style={styles.menuItemBotao} onClick={() => scrollPara(integrantesRef)}>
-            <span style={styles.menuItem}>Integrantes</span>
+            <span style={styles.menuItem}>Equipe</span>
           </button>
           <button style={styles.menuItemBotao} onClick={() => scrollPara(sobreRef)}>
             <span style={styles.menuItem}>Sobre</span>
           </button>
-          <button style={styles.botaoHeaderSecundario} onClick={() => setTela("cadastromedico")}>
-            <span style={styles.botaoHeaderSecundarioTxt}>Área do Profissional</span>
+          <div style={styles.divisorVertical}></div>
+          {/* BOTÕES DE AÇÃO CLÍNICA */}
+          <button style={styles.botaoHeaderSecundario} onClick={() => setTela("loginmedico")}>
+            <IconMaleta size={16} />
+            <span style={styles.botaoHeaderSecundarioTxt}>Portal do Médico</span>
           </button>
-          <button style={styles.botaoHeader} onClick={() => setTela("login")}>
-            <span style={styles.botaoHeaderTxt}>Medições</span>
+          <button style={styles.botaoHeaderPrimario} onClick={() => setTela("login")}>
+            <IconMonitor size={16} />
+            <span style={styles.botaoHeaderPrimarioTxt}>Portal do Paciente</span>
           </button>
         </div>
       </div>
 
-      {/* HERO */}
+      {/* HERO MAIS HUMANO */}
       <div style={styles.hero}>
         <div style={styles.heroBlob1}></div>
         <div style={styles.heroBlob2}></div>
+        
         <img src={logoSipdus} alt="Sipdus" style={styles.heroLogo} />
+        
+        <div style={styles.seloHero}>Tecnologia Não Invasiva</div>
+        
+        <h1 style={styles.heroTitulo}>Mais conforto para você, mais controle para o seu médico.</h1>
         <p style={styles.heroSubtitulo}>
-          <strong>Monitoramento não invasivo para um acompanhamento mais confortável e sem dor!</strong>
+          O Sipdus conecta pacientes e profissionais da saúde para um acompanhamento glicêmico contínuo, seguro e sem dor.
         </p>
+        
+        <div style={styles.heroBotoes}>
+          <button style={styles.heroBotaoGrande} onClick={() => setTela("loginmedico")}>
+            Acessar Painel do Médico
+          </button>
+          <button style={styles.heroBotaoGrandeSecundario} onClick={() => setTela("login")}>
+            Acessar Área do Paciente
+          </button>
+        </div>
       </div>
 
       <div style={styles.divisor}></div>
@@ -129,18 +133,13 @@ export default function Home({ setTela }) {
       <div style={styles.secaoVideo}>
         <div style={styles.secaoConteudo}>
           <div style={styles.secaoHeader}>
-            <h2 style={styles.secaoTitulo}>Veja o protótipo em ação</h2>
+            <h2 style={styles.secaoTitulo}>Conheça a Tecnologia</h2>
             <div style={styles.linha}></div>
           </div>
+          <p style={styles.secaoTexto}>Veja como funciona o nosso sensor óptico, que realiza a leitura não invasiva dos dados clínicos sem furar o dedo.</p>
 
           <div style={styles.videoWrapper}>
-            <video
-              ref={videoRef}
-              src={videoTestes}
-              poster={logoSipdus}
-              style={styles.video}
-              onClick={togglePlay}
-            />
+            <video ref={videoRef} src={videoTestes} poster={logoSipdus} style={styles.video} onClick={togglePlay} />
             <button style={styles.playButton} onClick={togglePlay}>
               {isPlaying ? "⏸" : "▶"}
             </button>
@@ -154,26 +153,20 @@ export default function Home({ setTela }) {
       <div style={styles.secao} ref={sobreRef}>
         <div style={styles.secaoConteudo}>
           <div style={styles.secaoHeader}>
-            <h2 style={styles.secaoTitulo}>Sobre o Projeto</h2>
+            <h2 style={styles.secaoTitulo}>Cuidado que acompanha você</h2>
             <div style={styles.linha}></div>
           </div>
 
           <p style={styles.secaoTexto}>
-            O Sipdus é um projeto desenvolvido com o objetivo de explorar métodos alternativos para o monitoramento da glicemia em pessoas com diabetes. A proposta surgiu a partir da necessidade de buscar soluções que tornem o acompanhamento diário mais confortável, reduzindo o desconforto causado pelas medições tradicionais que exigem perfurações frequentes.
-
-            Em fase experimental, o projeto apresenta uma alternativa tecnológica baseada em um dispositivo portátil, não invasivo e indolor, criado para auxiliar no controle da glicose de maneira mais simples e acessível. O Sipdus busca unir inovação e saúde, proporcionando uma experiência mais prática para o usuário e incentivando um acompanhamento mais frequente dos seus dados.
+            Sabemos o quanto as medições diárias de glicemia podem ser incômodas. O Sipdus nasceu para mudar essa realidade, oferecendo uma alternativa portátil, não invasiva e indolor que traz mais conforto para o seu dia a dia.
           </p>
 
           <p style={styles.secaoTexto}>
-            O protótipo utiliza o sensor óptico MAX30102, originalmente desenvolvido para aplicações de oximetria e frequência cardíaca. Por meio da técnica de fotopletismografia (PPG), o sensor realiza a captura de sinais ópticos do corpo humano, permitindo a obtenção de informações fisiológicas utilizadas pelo sistema.
-
-            Os dados coletados pelo dispositivo são processados pelo microcontrolador ESP32 e utilizados para a estimativa dos níveis de glicemia. A integração entre sensores, processamento de dados e algoritmos inteligentes permite o desenvolvimento de uma solução experimental voltada ao monitoramento mais confortável e eficiente.
+            Unindo o sensor óptico <strong>MAX30102</strong> à técnica de fotopletismografia (PPG) e ao processamento do <strong>ESP32</strong>, captamos sinais fisiológicos com precisão. Tudo isso é analisado por algoritmos de inteligência artificial para estimar sua glicemia com segurança.
           </p>
 
           <p style={styles.secaoTexto}>
-            Além do dispositivo físico, o Sipdus conta com um aplicativo desenvolvido para complementar a experiência do usuário. A aplicação permite receber e organizar os dados coletados pelo protótipo, possibilitando o acompanhamento das medições, visualização do histórico e acesso às informações de saúde de forma simples e intuitiva.
-
-            A comunicação entre hardware e software é realizada por meio da tecnologia Bluetooth Low Energy (BLE), permitindo a transmissão dos dados em tempo real. Dessa forma, o Sipdus apresenta uma solução integrada entre dispositivo e aplicativo, unindo mobilidade, tecnologia e praticidade para auxiliar no acompanhamento diário da glicemia.
+            E para que o seu médico esteja sempre ao seu lado, a plataforma web Sipdus integra os dados via Firebase. Assim, o profissional pode acompanhar seu histórico e evolução clínica de forma centralizada, facilitando a tomada de decisões e garantindo um cuidado mais próximo.
           </p>
         </div>
       </div>
@@ -184,20 +177,16 @@ export default function Home({ setTela }) {
       <div style={styles.secao}>
         <div style={styles.secaoConteudo}>
           <div style={styles.secaoHeader}>
-            <h2 style={styles.secaoTitulo}>Objetivo</h2>
+            <h2 style={styles.secaoTitulo}>Nosso Propósito</h2>
             <div style={styles.linha}></div>
           </div>
 
           <p style={styles.secaoTexto}>
-            O principal objetivo do Sipdus é desenvolver uma solução tecnológica capaz de auxiliar no monitoramento da glicemia de forma mais confortável, prática e acessível para pessoas com diabetes. O projeto busca integrar um dispositivo portátil e um aplicativo de acompanhamento, criando uma alternativa complementar aos métodos tradicionais de medição.
-
-            A proposta é unir sensores, processamento de dados e uma aplicação mobile para facilitar o acompanhamento diário das informações de saúde. Dessa forma, o usuário pode acessar seus dados de maneira organizada, tornando o controle da glicemia mais simples e eficiente.
+            Nosso objetivo é proporcionar mais qualidade de vida e autonomia para pessoas com diabetes. Através de uma solução acessível, unimos a tranquilidade de um aplicativo prático à segurança de um acompanhamento médico eficiente.
           </p>
 
           <p style={styles.secaoTexto}>
-            <strong>O Sipdus não tem como objetivo substituir as tecnologias existentes</strong>, mas oferecer uma ferramenta complementar que auxilie no acompanhamento da glicemia e reduza a necessidade de punções frequentes.
-
-            Por meio da integração entre hardware e software, o projeto busca aplicar a tecnologia não invasiva na área da saúde, proporcionando maior praticidade, autonomia e conforto aos usuários. Assim, o Sipdus contribui para um monitoramento mais acessível e uma melhor qualidade de vida para pessoas que convivem com a diabetes.
+            <strong>O Sipdus não substitui os métodos tradicionais</strong>, mas sim complementa o seu tratamento. Queremos reduzir o desconforto das punções frequentes, incentivando um monitoramento mais leve e constante, sempre com o apoio do seu profissional de saúde.
           </p>
         </div>
       </div>
@@ -208,41 +197,36 @@ export default function Home({ setTela }) {
       <div style={styles.secao} ref={integrantesRef}>
         <div style={styles.secaoConteudo}>
           <div style={styles.secaoHeader}>
-            <h2 style={styles.secaoTitulo}>Integrantes</h2>
+            <h2 style={styles.secaoTitulo}>A Equipe por trás do Projeto</h2>
             <div style={styles.linha}></div>
           </div>
 
           <div style={styles.membroGrid}>
-            {/* Coluna esquerda: 2 cards empilhados */}
             <div style={styles.membroColuna}>
               {renderMembroCard({
                 foto: fotoGiov,
                 alt: "Giovana",
-                nome: "Giovana Gomes de Souza",
-                texto:
-                  "Estudante do Técnico em Desenvolvimento de Sistemas na ETEC Bento Quirino, com interesse em tecnologia e desenvolvimento de soluções digitais. No projeto Sipdus, é responsável pelo desenvolvimento do aplicativo mobile, banco de dados e interface web, atuando na integração entre usuário e sistema.",
-                cor: "#24C1D8",
+                nome: "Giovana Gomes",
+                texto: "Desenvolvimento Web & Mobile. Responsável pela integração do banco de dados Firebase e interface de usuário no sistema.",
+                cor: "#185FA5",
                 instagram: "https://www.instagram.com/gih__gomees/",
               })}
               {renderMembroCard({
                 foto: fotoJuliaBeck,
                 alt: "Julia",
-                nome: "Julia da Silva Rodrigues Ferreira",
-                texto:
-                  "Estudante do Técnico em Desenvolvimento de Sistemas, com interesse na área de tecnologia e desenvolvimento de dispositivos hardware. No projeto Sipdus, é responsável pelo desenvolvimento dos dispositivos físicos, incluindo a parte de sensores e integração com o sistema.",
-                cor: "#24C1D8",
+                nome: "Julia da Silva",
+                texto: "Hardware & Eletrônica. Responsável pela montagem dos dispositivos físicos, sensores MAX30102 e integração do ESP32.",
+                cor: "#185FA5",
                 instagram: "https://www.instagram.com/jubeckxz_/",
               })}
             </div>
 
-            {/* Coluna direita: 1 card centralizado entre os dois da esquerda */}
             <div style={styles.membroColunaDireita}>
               {renderMembroCard({
                 foto: fotoJuliaLoca,
                 alt: "Júlia",
-                nome: "Júlia Vieira Locatelli de Sousa",
-                texto:
-                  "Estudante do Técnico em Desenvolvimento de Sistemas, com participação em olimpíadas científicas e hackathons. No projeto Sipdus, atua no desenvolvimento do modelo de Machine Learning, responsável pelo processamento, análise e organização dos dados utilizados pelo sistema para auxiliar na estimativa dos resultados.",
+                nome: "Júlia Locatelli",
+                texto: "Software & Data Science. Responsável pelo modelo de Machine Learning e análise dos dados fisiológicos estimados.",
                 cor: "#DC1429",
                 instagram: "https://www.instagram.com/juuh_locatelli/",
               })}
@@ -255,9 +239,9 @@ export default function Home({ setTela }) {
 
       {/* FOOTER */}
       <div style={styles.footer}>
-        <span style={styles.footerTxt}>@sipdus</span>
         <span style={styles.footerTxt}>projetosipdus@gmail.com</span>
-        <span style={styles.footerTxt}>2026 • SIPDUS</span>
+        <span style={styles.footerTxt}>ETEC Bento Quirino • 2026</span>
+        <span style={styles.footerTxt}>© SIPDUS - Projeto Integrador</span>
       </div>
     </div>
   );
@@ -265,18 +249,15 @@ export default function Home({ setTela }) {
 
 const styles = {
   container: {
-    backgroundColor: "#fff",
-    fontFamily: "'Hanken Grotesk', sans-serif",
+    backgroundColor: "#F8FAFC", 
+    fontFamily: "'Inter', 'Hanken Grotesk', sans-serif",
     width: "100%",
     height: "100vh",
     overflowY: "auto",
     overflowX: "hidden",
   },
-
-  containerContent: {
-    minHeight: "100%",
-  },
-
+  containerContent: { minHeight: "100%" },
+  
   header: {
     display: "flex",
     flexDirection: "row",
@@ -284,80 +265,45 @@ const styles = {
     justifyContent: "space-between",
     padding: "16px 40px",
     backgroundColor: "#fff",
-    borderBottom: "1px solid #eee",
+    borderBottom: "1px solid #E2E8F0",
     position: "sticky",
     top: 0,
     zIndex: 10,
     width: "100%",
     boxSizing: "border-box",
   },
-
-  headerLogo: {
-    height: 40,
-    objectFit: "contain",
-  },
-
-  headerLogoWrap: {
-    display: "flex",
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-  },
-
-  headerInstaLink: {
-    display: "flex",
-    alignItems: "center",
-    color: "#DC1429",
-    textDecoration: "none",
-  },
-
-  menuDireita: {
-    display: "flex",
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 24,
-  },
-
-  menuItemBotao: {
-    background: "none",
-    border: "none",
-    cursor: "pointer",
-    padding: 0,
-  },
-
-  menuItem: {
-    color: "#111",
-    fontWeight: 700,
-    fontSize: 14,
-  },
-
-  botaoHeader: {
-    backgroundColor: "#DC1429",
-    padding: "9px 16px",
-    borderRadius: 8,
-    border: "none",
-    cursor: "pointer",
-  },
-
-  botaoHeaderTxt: {
-    color: "#fff",
-    fontWeight: 800,
-    fontSize: 14,
-  },
-
+  headerLogoWrap: { display: "flex", alignItems: "center", gap: 10 },
+  headerInstaLink: { display: "flex", color: "#64748B", textDecoration: "none" },
+  menuDireita: { display: "flex", alignItems: "center", gap: 20 },
+  menuItemBotao: { background: "none", border: "none", cursor: "pointer", padding: 0 },
+  menuItem: { color: "#334155", fontWeight: 600, fontSize: 14 },
+  divisorVertical: { width: 1, height: 24, backgroundColor: "#E2E8F0", margin: "0 4px" },
+  
   botaoHeaderSecundario: {
-    backgroundColor: "transparent",
-    padding: "8px 16px",
+    display: "flex",
+    alignItems: "center",
+    gap: 8,
+    backgroundColor: "#F0F9FF",
+    padding: "10px 16px",
     borderRadius: 8,
-    border: "1.5px solid #24C1D8",
+    border: "1px solid #BAE6FD",
     cursor: "pointer",
+    transition: "all 0.2s",
   },
-
-  botaoHeaderSecundarioTxt: {
-    color: "#24C1D8",
-    fontWeight: 800,
-    fontSize: 14,
+  botaoHeaderSecundarioTxt: { color: "#0369A1", fontWeight: 600, fontSize: 14 },
+  
+  botaoHeaderPrimario: {
+    display: "flex",
+    alignItems: "center",
+    gap: 8,
+    backgroundColor: "#24C1D8", // Azul claro da marca, mais acolhedor
+    padding: "10px 16px",
+    borderRadius: 8,
+    border: "none",
+    cursor: "pointer",
+    transition: "all 0.2s",
   },
+  botaoHeaderPrimarioTxt: { color: "#fff", fontWeight: 600, fontSize: 14 },
 
   hero: {
     position: "relative",
@@ -369,261 +315,75 @@ const styles = {
     overflow: "hidden",
     width: "100%",
     boxSizing: "border-box",
+    borderBottom: "1px solid #E2E8F0",
   },
-
   heroBlob1: {
-    position: "absolute",
-    width: 420,
-    height: 420,
-    borderRadius: "50%",
-    filter: "blur(90px)",
-    opacity: 0.15,
-    background: "#24C1D8",
-    top: -150,
-    left: -150,
-    zIndex: 0,
+    position: "absolute", width: 500, height: 500, borderRadius: "50%",
+    filter: "blur(100px)", opacity: 0.1, background: "#24C1D8", top: -200, left: -150, zIndex: 0,
   },
-
   heroBlob2: {
-    position: "absolute",
-    width: 420,
-    height: 420,
-    borderRadius: "50%",
-    filter: "blur(90px)",
-    opacity: 0.15,
-    background: "#DC1429",
-    top: -100,
-    right: -150,
-    zIndex: 0,
+    position: "absolute", width: 500, height: 500, borderRadius: "50%",
+    filter: "blur(100px)", opacity: 0.1, background: "#DC1429", top: -150, right: -150, zIndex: 0,
   },
-
-  heroLogo: {
-    width: 280,
-    height: 200,
-    objectFit: "contain",
-    position: "relative",
-    zIndex: 1,
-  },
-
-  heroSubtitulo: {
-    marginTop: 12,
-    fontSize: 16,
-    color: "#111",
-    textAlign: "center",
-    maxWidth: 500,
-    position: "relative",
-    zIndex: 1,
-  },
+  heroLogo: { width: 200, height: 130, objectFit: "contain", position: "relative", zIndex: 1, marginBottom: 10 },
+  seloHero: { backgroundColor: "#E6F7F9", color: "#1A9BB0", padding: "6px 16px", borderRadius: 20, fontSize: 13, fontWeight: 700, marginBottom: 16, zIndex: 1 },
+  heroTitulo: { fontSize: 34, fontWeight: 800, color: "#0F172A", textAlign: "center", margin: "0 0 16px 0", zIndex: 1, maxWidth: 750, lineHeight: "1.2" },
+  heroSubtitulo: { fontSize: 18, color: "#475569", textAlign: "center", maxWidth: 650, position: "relative", zIndex: 1, margin: "0 0 32px 0", lineHeight: "28px" },
+  
+  heroBotoes: { display: "flex", gap: 16, zIndex: 1, marginBottom: 24, flexWrap: "wrap", justifyContent: "center" },
+  heroBotaoGrande: { backgroundColor: "#24C1D8", color: "#fff", fontSize: 16, fontWeight: 600, padding: "14px 28px", borderRadius: 8, border: "none", cursor: "pointer", boxShadow: "0px 4px 14px rgba(36, 193, 216, 0.2)" },
+  heroBotaoGrandeSecundario: { backgroundColor: "#fff", color: "#185FA5", fontSize: 16, fontWeight: 600, padding: "14px 28px", borderRadius: 8, border: "1.5px solid #185FA5", cursor: "pointer" },
 
   secao: {
     position: "relative",
     overflow: "hidden",
     width: "100%",
-    padding: "100px 24px",
+    padding: "70px 24px",
     maxWidth: 1000,
     margin: "0 auto",
     boxSizing: "border-box",
   },
-
   secaoVideo: {
     position: "relative",
     overflow: "hidden",
-    padding: "100px 24px",
+    padding: "70px 24px",
     maxWidth: 1000,
     margin: "0 auto",
     width: "100%",
     boxSizing: "border-box",
   },
+  secaoConteudo: { position: "relative", zIndex: 1 },
+  secaoHeader: { width: "100%", alignSelf: "flex-start", marginBottom: 24 },
+  secaoTitulo: { fontFamily: "'Inter', sans-serif", fontSize: 26, fontWeight: 700, color: "#0F172A", textAlign: "left", marginTop: 0, marginBottom: 12 },
+  linha: { height: 4, backgroundColor: "#DC1429", width: 40, borderRadius: 2 },
+  secaoTexto: { color: "#334155", lineHeight: "26px", fontSize: 16, marginBottom: 16, whiteSpace: "pre-line" },
+  divisor: { height: 1, backgroundColor: "#E2E8F0", margin: "0 24px" },
 
-  secaoConteudo: {
-    position: "relative",
-    zIndex: 1,
-  },
-
-  secaoHeader: {
-    width: "100%",
-    alignSelf: "flex-start",
-    marginBottom: 18,
-  },
-
-  secaoTitulo: {
-    fontFamily: "'Hanken Grotesk', sans-serif",
-    fontSize: 26,
-    fontWeight: 900,
-    color: "#111",
-    textAlign: "left",
-    marginTop: 0,
-    marginBottom: 10,
-  },
-
-  linha: {
-    height: 3,
-    backgroundColor: "#DC1429",
-    width: 50,
-    borderRadius: 2,
-  },
-
-  secaoTexto: {
-    color: "#111",
-    lineHeight: "24px",
-    fontSize: 15,
-    marginBottom: 14,
-    whiteSpace: "pre-line",
-  },
-
-  divisor: {
-    height: 1,
-    backgroundColor: "#eee",
-    margin: "0 24px",
-  },
-
-  membroGrid: {
-    display: "flex",
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 100,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-
-  membroColuna: {
-    display: "flex",
-    flexDirection: "column",
-    gap: 80,
-  },
-
-  membroColunaDireita: {
-    display: "flex",
-    flexDirection: "column",
-    justifyContent: "center",
-  },
-
+  membroGrid: { display: "flex", flexDirection: "row", flexWrap: "wrap", gap: 60, justifyContent: "center", alignItems: "center" },
+  membroColuna: { display: "flex", flexDirection: "column", gap: 40 },
+  membroColunaDireita: { display: "flex", flexDirection: "column", justifyContent: "center" },
   membroCard: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "flex-start",
-    width: 320,
-    padding: 26,
-    backgroundColor: "#fff",
-    borderRadius: 20,
-    boxShadow: "0px 4px 20px rgba(0,0,0,0.08)",
-    border: "1px solid #f0f0f0",
-    boxSizing: "border-box",
-    transition: "margin-top 0.3s ease",
+    display: "flex", flexDirection: "column", alignItems: "flex-start", width: 320, padding: 24,
+    backgroundColor: "#fff", borderRadius: 16, boxShadow: "0px 4px 20px rgba(0,0,0,0.04)", border: "1px solid #E2E8F0", boxSizing: "border-box",
   },
+  membroFotoWrap: { position: "relative", width: "100%", height: 200, marginBottom: 16 },
+  membroFotoBloco: { position: "absolute", width: "90%", height: "90%", borderRadius: 16, top: 14, left: 14, opacity: 0.15 },
+  membroFoto: { position: "relative", zIndex: 1, width: "100%", height: "100%", borderRadius: 16, backgroundColor: "#F8FAFC", objectFit: "cover", border: "2px solid #fff", boxShadow: "0px 4px 14px rgba(0,0,0,0.08)" },
+  membroNomeLinha: { display: "flex", flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 12, flexWrap: "wrap" },
+  membroNomePill: { display: "inline-block", fontSize: 13, fontWeight: 700, padding: "4px 12px", borderRadius: 20 },
+  membroInstaLink: { display: "flex", alignItems: "center", textDecoration: "none" },
+  membroTexto: { fontSize: 14, color: "#475569", lineHeight: "22px" },
 
-  membroFotoWrap: {
-    position: "relative",
-    width: "100%",
-    height: 220,
-    marginBottom: 18,
-  },
-
-  membroFotoBloco: {
-    position: "absolute",
-    width: "90%",
-    height: "90%",
-    borderRadius: 18,
-    top: 14,
-    left: 14,
-    opacity: 0.25,
-  },
-
-  membroFoto: {
-    position: "relative",
-    zIndex: 1,
-    width: "100%",
-    height: "100%",
-    borderRadius: 18,
-    backgroundColor: "#f0f0f0",
-    objectFit: "cover",
-    border: "3px solid #fff",
-    boxShadow: "0px 4px 14px rgba(0,0,0,0.10)",
-  },
-
-  membroNomeLinha: {
-    display: "flex",
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    marginBottom: 10,
-    flexWrap: "wrap",
-  },
-
-  membroNomePill: {
-    display: "inline-block",
-    fontSize: 12,
-    fontWeight: 800,
-    padding: "5px 12px",
-    borderRadius: 20,
-  },
-
-  membroInstaLink: {
-    display: "flex",
-    alignItems: "center",
-    textDecoration: "none",
-  },
-
-  membroTexto: {
-    fontSize: 13,
-    color: "#111",
-    lineHeight: "21px",
-  },
-
-  footer: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    padding: "32px 0",
-    gap: 4,
-  },
-
-  footerTxt: {
-    color: "#111",
-    fontWeight: 700,
-    fontSize: 13,
-  },
+  footer: { display: "flex", flexDirection: "column", alignItems: "center", padding: "40px 0", gap: 6, backgroundColor: "#fff", borderTop: "1px solid #E2E8F0" },
+  footerTxt: { color: "#64748B", fontWeight: 500, fontSize: 13 },
 
   videoWrapper: {
-    width: "100%",
-    maxWidth: 640,
-    height: 380,
-    margin: "20px auto 0",
-    borderRadius: 24,
-    overflow: "hidden",
-    backgroundColor: "#000",
-    position: "relative",
-    boxShadow: "0px 8px 30px rgba(0,0,0,0.15)",
+    width: "100%", maxWidth: 640, height: 380, margin: "24px auto 0", borderRadius: 16,
+    overflow: "hidden", backgroundColor: "#0F172A", position: "relative", boxShadow: "0px 8px 30px rgba(0,0,0,0.1)",
   },
-
-  video: {
-    position: "absolute",
-    top: "50%",
-    left: "50%",
-    width: 380,
-    height: 640,
-    transform: "translate(-50%, -50%) rotate(90deg)",
-    objectFit: "cover",
-    backgroundColor: "#000",
-    cursor: "pointer",
-  },
-
+  video: { position: "absolute", top: "50%", left: "50%", width: 380, height: 640, transform: "translate(-50%, -50%) rotate(90deg)", objectFit: "cover", backgroundColor: "#000", cursor: "pointer" },
   playButton: {
-    position: "absolute",
-    bottom: 16,
-    left: "50%",
-    transform: "translateX(-50%)",
-    zIndex: 2,
-    width: 48,
-    height: 48,
-    borderRadius: "50%",
-    border: "none",
-    backgroundColor: "rgba(0,0,0,0.6)",
-    color: "#fff",
-    fontSize: 20,
-    cursor: "pointer",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    position: "absolute", bottom: 16, left: "50%", transform: "translateX(-50%)", zIndex: 2,
+    width: 48, height: 48, borderRadius: "50%", border: "none", backgroundColor: "rgba(15, 23, 42, 0.7)", color: "#fff", fontSize: 20, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
   },
 };

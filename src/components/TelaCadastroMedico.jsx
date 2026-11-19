@@ -37,7 +37,6 @@ export default function TelaCadastroMedico({ setTela }) {
 
     setCarregando(true);
 
-    // Passo 1: cria a conta no Firebase Auth
     let credencial;
     try {
       credencial = await createUserWithEmailAndPassword(auth, email.trim(), senha);
@@ -59,10 +58,7 @@ export default function TelaCadastroMedico({ setTela }) {
       return;
     }
 
-    // Passo 2: salva o cadastro do médico no banco
     try {
-      // aprovado sempre começa false — só você muda pra true no Console
-      // depois de conferir o CRM manualmente
       await set(ref(database, `medicos/${credencial.user.uid}`), {
         nome: nome.trim(),
         crm: crm.trim(),
@@ -77,11 +73,9 @@ export default function TelaCadastroMedico({ setTela }) {
       setSucesso(true);
       setTimeout(() => {
         setSucesso(false);
-        setTela("loginMedico");
+        setTela("loginMedico"); // CORRIGIDO: volta para a tela de login
       }, 4000);
     } catch (error) {
-      // se salvar no banco falhar, a conta de autenticação NÃO pode ficar
-      // solta sem dado nenhum — desfaz ela pra não virar uma conta órfã
       console.error("Falha ao salvar cadastro do médico:", error);
       try {
         await credencial.user.delete();
@@ -105,13 +99,23 @@ export default function TelaCadastroMedico({ setTela }) {
       <div style={styles.card}>
         <img src={logoSipdus} alt="Sipdus" style={styles.logo} />
 
-        <p style={styles.titulo}>Cadastro do Profissional</p>
-        <p style={styles.subtitulo}>Seu acesso será liberado após validação do CRM</p>
+        <p style={styles.titulo}>Área do Profissional</p>
+        <p style={styles.subtitulo}>Crie seu acesso de médico</p>
+
+        {/* ABAS PARA ALTERNAR */}
+        <div style={styles.tabs}>
+          <button style={styles.tab} onClick={() => setTela("loginmedico")}>
+            <span style={styles.textoTab}>Entrar</span>
+          </button>
+          <button style={styles.tabAtiva}>
+            <span style={styles.textoTabAtiva}>Criar conta</span>
+          </button>
+        </div>
 
         {sucesso && (
           <div style={styles.notificacao}>
             <span style={styles.notificacaoTexto}>
-              ✓ Cadastro enviado! Seu acesso fica pendente até a validação do CRM.
+              ✓ Cadastro enviado! Aguardando validação do CRM.
             </span>
           </div>
         )}
@@ -172,9 +176,6 @@ export default function TelaCadastroMedico({ setTela }) {
           <span style={styles.textoBotao}>{carregando ? "Enviando..." : "Criar cadastro"}</span>
         </button>
 
-        <button style={styles.voltarBotao} onClick={() => setTela("loginmedico")}>
-          <span style={styles.voltarTexto}>Já tem cadastro? Entrar</span>
-        </button>
       </div>
     </div>
   );
@@ -211,6 +212,33 @@ const styles = {
   logo: { width: 180, height: 126, objectFit: "contain", display: "block", margin: "0 auto 10px auto" },
   titulo: { fontSize: 17, fontWeight: "bold", color: "#000", textAlign: "center", margin: "0 0 4px 0" },
   subtitulo: { fontSize: 12, color: "#666", textAlign: "center", margin: "0 0 20px 0" },
+
+  // ESTILOS DAS ABAS
+  tabs: {
+    display: "flex",
+    flexDirection: "row",
+    backgroundColor: "#F0EEEE",
+    borderRadius: 8,
+    marginBottom: 20,
+    overflow: "hidden",
+  },
+  tabAtiva: {
+    flex: 1,
+    backgroundColor: "#FFFFFF",
+    padding: "8px 0",
+    border: "none",
+    cursor: "pointer",
+  },
+  tab: {
+    flex: 1,
+    backgroundColor: "transparent",
+    padding: "8px 0",
+    border: "none",
+    cursor: "pointer",
+  },
+  textoTabAtiva: { fontWeight: "bold", color: "#185FA5", fontSize: 13 },
+  textoTab: { color: "#666", fontSize: 13 },
+
   notificacao: { backgroundColor: "#e6f4ea", borderRadius: 8, padding: 12, marginBottom: 16, border: "1px solid #34a853" },
   notificacaoTexto: { color: "#1e7e34", fontSize: 13, fontWeight: "bold", textAlign: "center", display: "block" },
   avisoErro: { backgroundColor: "#fdeaea", borderRadius: 8, padding: 10, marginBottom: 16 },
@@ -230,5 +258,5 @@ const styles = {
   },
   textoBotao: { color: "#FFFFFF", fontWeight: "bold", fontSize: 16 },
   voltarBotao: { background: "none", border: "none", cursor: "pointer", width: "100%", marginTop: 18, padding: 0 },
-  voltarTexto: { textAlign: "center", color: "#185FA5", fontWeight: "bold", fontSize: 13, display: "block" },
+  voltarTexto: { textAlign: "center", color: "#666", fontSize: 13, display: "block" },
 };
